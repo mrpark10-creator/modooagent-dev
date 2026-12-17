@@ -53,6 +53,11 @@
       "description": "중소 제조사를 위한 경량 AI-PDM. 도면 버전 관리, 경량 BOM, ECN 전자결재·배포 알림, 과거 이력 AI 검색을 5영업일 안에 구축합니다. 기존 PDM을 교체하지 않고 읽기 전용으로 연동해 유사도면 검색·자동 견적·클레임 리스크 탐지·PDF BOM 추출을 얹는 AI 애드온도 제공합니다.",
       "featureList": [
         "도면 버전 관리(개정 이력·덮어쓰기 잠금)",
+        "프로젝트 등록 시 표준 하위 폴더 자동 생성·프로젝트 단위 복사",
+        "끌어다 놓기 등록 + 상태 기반 체크인·체크아웃(로컬/수정중/등록)",
+        "CAD 라이선스 없이 뷰어 탭에서 도면 미리보기",
+        "프로젝트·하위 폴더·파일 조건별 통합 검색 + 최신 버전 내려받기",
+        "체크인(등록)된 도면만 결재그룹 지정·배포 요청",
         "경량 BOM(엑셀 붙여넣기·다단계·사용처 추적)",
         "ECN 설계변경 전자결재 및 배포 알림",
         "과거 도면·이력 AI 자연어 검색",
@@ -196,6 +201,7 @@
       <nav class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
         <a href="#problems" class="hover:text-blue-600 transition">문제</a>
         <a href="#tracks" class="hover:text-blue-600 transition">투트랙 솔루션</a>
+        <a href="#workflow" class="hover:text-blue-600 transition">현장 흐름</a>
         <a href="#pricing" class="hover:text-blue-600 transition">도입 요금</a>
         <a href="#faq" class="hover:text-blue-600 transition">FAQ</a>
         <a href="../" class="hover:text-blue-600 transition flex items-center gap-1">
@@ -388,6 +394,73 @@
           애드온은 기존 PDM 버전·DB 구조를 먼저 확인한 뒤 범위를 정합니다. PoC(개념검증) → 구축 → 월 운영 순으로 진행하며, 견적은 환경 확인 후 별도로 드립니다.
         </p>
       </div>
+    </div>
+  </section>
+
+  <!-- FlowPDM 현장 워크플로우 (사용자 매뉴얼 v01 발췌) -->
+  <section id="workflow" class="py-16 px-4 bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-blue-600 font-bold text-xs uppercase tracking-wider">Workflow</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1 mb-3">FlowPDM은 이 순서로 씁니다 — 매뉴얼에서 뽑은 현장 흐름 5가지</h2>
+        <p class="text-slate-500 text-sm md:text-base">설치 첫 화면부터 결재·배포까지, 실제 화면 그대로의 순서입니다. 도입 시 이 순서로 교육합니다.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- 1 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex gap-4">
+          <div class="shrink-0 w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm">1</div>
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1.5 text-base">프로젝트를 등록하면 표준 폴더가 따라옵니다</h3>
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">프로젝트를 만들 때 하위 폴더 구조(도면·BOM·사양서·승인서 등)를 미리 지정해 두면, 새 프로젝트마다 같은 구조가 자동으로 생깁니다. 기존 프로젝트는 코드만 바꿔 통째로 복사할 수 있습니다.</p>
+            <p class="mt-2.5 text-[11px] text-blue-800 bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1.5 leading-relaxed"><i class="fa-solid fa-check text-blue-600 mr-1"></i>사람마다 다른 폴더 습관이 사라지고, 하위 폴더를 빠뜨려 도면이 묻히는 일이 없습니다.</p>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex gap-4">
+          <div class="shrink-0 w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm">2</div>
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1.5 text-base">끌어다 놓고, 체크인으로 마무리</h3>
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">탐색기에서 도면·문서를 끌어다 놓으면 등록이 끝납니다. 수정은 <strong>체크아웃 → 체크인</strong>으로만 되고, 파일마다 상태가 <strong>로컬 / 수정중 / 등록</strong>과 담당자로 표시됩니다.</p>
+            <p class="mt-2.5 text-[11px] text-blue-800 bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1.5 leading-relaxed"><i class="fa-solid fa-check text-blue-600 mr-1"></i>동시에 같은 파일을 고치는 충돌과, 구버전으로 덮어쓰는 사고를 막습니다.</p>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex gap-4">
+          <div class="shrink-0 w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm">3</div>
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1.5 text-base">CAD 라이선스 없이 도면을 봅니다</h3>
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">뷰어 탭에서 도면을 바로 열어 확인합니다. 생산·품질·구매처럼 설계자가 아닌 담당자에게 고가 CAD를 깔아 줄 필요가 없습니다.</p>
+            <p class="mt-2.5 text-[11px] text-blue-800 bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1.5 leading-relaxed"><i class="fa-solid fa-check text-blue-600 mr-1"></i>조회 인원이 늘어도 추가 CAD 라이선스 비용이 생기지 않습니다.</p>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 flex gap-4">
+          <div class="shrink-0 w-9 h-9 rounded-xl bg-blue-600 text-white font-black flex items-center justify-center text-sm">4</div>
+          <div>
+            <h3 class="font-bold text-slate-900 mb-1.5 text-base">조건으로 찾고, 최신 버전으로 내려받기</h3>
+            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">프로젝트 → 하위 폴더 → 파일 순으로 조건을 좁혀 검색하고, 찾은 파일을 최신 버전으로 바로 내려받습니다. 파일명을 뒤지는 대신 조건으로 찾습니다.</p>
+            <p class="mt-2.5 text-[11px] text-blue-800 bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1.5 leading-relaxed"><i class="fa-solid fa-check text-blue-600 mr-1"></i>'최종_진짜최종2' 파일명 추적과, 남의 PC에만 있는 최신본 찾기가 사라집니다.</p>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="md:col-span-2 bg-slate-900 p-6 rounded-2xl flex gap-4 text-white">
+          <div class="shrink-0 w-9 h-9 rounded-xl bg-blue-500 text-white font-black flex items-center justify-center text-sm">5</div>
+          <div>
+            <h3 class="font-bold mb-1.5 text-base">등록이 끝난 도면만 결재·배포로 넘어갑니다</h3>
+            <p class="text-xs md:text-sm text-slate-300 leading-relaxed">상태가 <strong>등록</strong>이 된 도면만 결재그룹을 지정해 상신할 수 있고, 승인된 도면만 현장·외주처로 배포됩니다. 누가 언제 어떤 버전을 승인했는지가 도면 이력에 그대로 남습니다.</p>
+            <p class="mt-2.5 text-[11px] text-blue-100 bg-white/10 border border-white/15 rounded-lg px-2.5 py-1.5 leading-relaxed"><i class="fa-solid fa-check text-emerald-400 mr-1"></i>미승인 도면과 구버전이 현장으로 새는 경로를 막습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 text-[11px] text-slate-500 leading-relaxed text-center">
+        위 5가지는 <strong>FlowPDM 사용자 매뉴얼 v01</strong>에 담긴 실제 화면 절차를 고객 관점으로 줄인 것입니다. 화면 구성은 버전에 따라 조금씩 달라질 수 있습니다.
+      </p>
     </div>
   </section>
 
@@ -717,7 +790,7 @@
     <!-- 버전·최종 업데이트 시각 — 배포(dev·main) 시 함께 갱신한다 (DEPLOY.md 운영 규칙) -->
     <div class="max-w-6xl mx-auto mt-4 text-center">
       <p id="siteVersion" class="inline-flex items-center flex-wrap justify-center gap-1.5 text-[11px] text-slate-500 tracking-wide">
-        <span>Ver 2026.12.17-v5 · 최종 업데이트 2026-12-17 15:22 KST</span>
+        <span>Ver 2026.12.18-v6 · 최종 업데이트 2026-12-18 00:52 KST</span>
       </p>
     </div>
     <script>
