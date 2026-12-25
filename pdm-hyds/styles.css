@@ -28,7 +28,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -181,14 +181,14 @@ select:focus-visible, textarea:focus-visible {
 
 .eyebrow {
   display: flex; align-items: center; gap: 10px;
-  font-size: 12px; font-weight: 800; letter-spacing: .14em;
+  font-size: 16px; font-weight: 700; letter-spacing: .07em;
   color: var(--accent); margin-bottom: 16px;
 }
 .eyebrow-mark { width: 18px; height: 2px; background: var(--accent); display: inline-block; }
 .eyebrow-num {
-  display: inline-block; padding: 2px 6px; margin-right: 2px;
+  display: inline-block; padding: 2px 7px; margin-right: 2px;
   border: 1px solid var(--line-strong); border-radius: 3px;
-  font-size: 11px; letter-spacing: .05em; color: var(--navy);
+  font-size: 13px; letter-spacing: .05em; color: var(--navy);
   background: #fff;
 }
 
@@ -208,9 +208,9 @@ select:focus-visible, textarea:focus-visible {
 .hero-actions { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
 
 .hero-points {
-  list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px;
+  list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px;
   margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line);
-  font-size: 13px; font-weight: 600; color: var(--slate);
+  font-size: 16px; font-weight: 700; color: var(--navy);
 }
 .hero-points li { display: inline-flex; align-items: center; gap: 8px; }
 .hero-points li::before {
@@ -326,12 +326,18 @@ select:focus-visible, textarea:focus-visible {
 }
 
 /* ---------- Sections ---------- */
-.section { padding: 48px 0; scroll-margin-top: var(--header-h); }
+.section {
+  padding: 28px 0 40px;
+  /* scroll-padding-top(html)과 함께 쓰면 오프셋이 두 배가 되므로 여기서는 0.
+     헤더 바로 아래(68px)에서 섹션 상단이 시작한다. */
+  scroll-margin-top: 0;
+  min-height: calc(100svh - var(--header-h));
+}
 .section-soft { background: var(--bg-soft); }
 .section-faq { border-top: 1px solid var(--line); }
 .section-contact { background: var(--bg-soft); }
 
-.section-head { max-width: 840px; margin-bottom: 40px; }
+.section-head { max-width: 840px; margin-bottom: 24px; }
 .section-head h2 {
   font-size: clamp(26px, 3.1vw, 38px); line-height: 1.3;
   letter-spacing: -.025em; font-weight: 800; color: var(--navy);
@@ -393,9 +399,11 @@ select:focus-visible, textarea:focus-visible {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 44px; align-items: center;
 }
-.panel-copy h3 { font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1.4; letter-spacing: -.015em; }
-.panel-copy > p { margin: 12px 0 18px; font-size: 15px; line-height: 1.75; color: var(--body); }
-.panel-copy .check-list { gap: 8px; }
+.panel-copy h3 { font-size: 24px; font-weight: 800; color: var(--navy); line-height: 1.4; letter-spacing: -.015em; }
+.panel-copy > p { margin: 12px 0 20px; font-size: 17px; line-height: 1.7; color: var(--slate); }
+.panel-copy .check-list { gap: 10px; }
+.panel-copy .check-list li { font-size: 16px; line-height: 1.65; color: var(--slate); }
+.panel-copy .check-list li::before { top: 9px; }
 
 .mini-window {
   background: #fff; border: 1px solid var(--line-strong); border-radius: 8px;
@@ -453,30 +461,30 @@ select:focus-visible, textarea:focus-visible {
 .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
 .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .compare-table thead th {
-  padding: 14px 18px; text-align: left; vertical-align: bottom;
+  padding: 10px 16px; text-align: left; vertical-align: bottom;
   background: var(--bg-tint); color: var(--navy);
   font-size: 13.5px; font-weight: 800; border-bottom: 1px solid var(--line);
 }
 .compare-table thead th + th { border-left: 1px solid var(--line); }
 .compare-table thead th.th-primary { color: var(--accent); }
 .compare-table tbody th {
-  width: 150px; padding: 14px 18px; text-align: left; vertical-align: top;
+  width: 150px; padding: 10px 16px; text-align: left; vertical-align: top;
   background: #FBFCFE; color: var(--navy); font-size: 13.5px; font-weight: 700;
   border-bottom: 1px solid var(--line);
 }
 .compare-table tbody td {
-  padding: 14px 18px; vertical-align: top; color: var(--body); line-height: 1.6;
+  padding: 10px 16px; vertical-align: top; color: var(--body); line-height: 1.6;
   border-bottom: 1px solid var(--line); border-left: 1px solid var(--line);
 }
 .compare-table tbody tr:last-child th,
 .compare-table tbody tr:last-child td { border-bottom: 0; }
 
-.timeline-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 52px 0 22px; }
+.timeline-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 24px 0 14px; }
 .sub-title { font-size: 20px; font-weight: 800; color: var(--navy); letter-spacing: -.015em; }
 .sub-lead { font-size: 13.5px; color: var(--muted); }
 
 .timeline { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-.tl-step { position: relative; padding-top: 22px; border-top: 2px solid var(--line); }
+.tl-step { position: relative; padding-top: 18px; border-top: 2px solid var(--line); }
 .tl-step:nth-child(1) { border-top-color: var(--accent); }
 .tl-step::before {
   content: ""; position: absolute; top: -6px; left: 0;
@@ -492,7 +500,7 @@ select:focus-visible, textarea:focus-visible {
 .tl-day { display: inline-block; vertical-align: middle; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: .03em; }
 .tl-step h4 { margin: 9px 0 0; font-size: 17px; font-weight: 800; color: var(--navy); }
 .tl-step p:last-child { margin-top: 6px; font-size: 13.5px; line-height: 1.65; color: var(--body); }
-.timeline-foot { margin-top: 20px; font-size: 12.5px; color: var(--muted); }
+.timeline-foot { margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 
 /* ---------- 04 Effects ---------- */
 .barrier-list { list-style: none; border-top: 1px solid var(--line-strong); }
@@ -763,8 +771,8 @@ select:focus-visible, textarea:focus-visible {
 
 @media (max-width: 760px) {
   .container { padding: 0 20px; }
-  .section { padding: 40px 0; }
-  .section-head { margin-bottom: 28px; }
+  .section { padding: 24px 0 32px; min-height: 0; }
+  .section-head { margin-bottom: 22px; }
   .pc-only { display: none; }
   .solutions-grid { grid-template-columns: 1fr; }
   .tab-btn { padding: 13px 14px; font-size: 14px; }
@@ -801,11 +809,13 @@ select:focus-visible, textarea:focus-visible {
   .mobile-menu { padding: 8px 16px 18px; }
 
   .hero-grid { padding-top: 36px; padding-bottom: 44px; gap: 30px; }
+  .hero .eyebrow { font-size: 15px; letter-spacing: .02em; gap: 8px; align-items: flex-start; }
+  .hero .eyebrow-mark { margin-top: 11px; }
   .hero h1 { font-size: 32px; }
   .hero-lead { font-size: 15.5px; margin-top: 16px; }
   .hero-actions { flex-direction: column; gap: 10px; margin-top: 24px; }
   .hero-actions .btn { width: 100%; }
-  .hero-points { gap: 6px 16px; margin-top: 22px; padding-top: 16px; font-size: 12.5px; }
+  .hero-points { gap: 6px 16px; margin-top: 22px; padding-top: 16px; font-size: 15px; }
 
   .app-body { grid-template-columns: 1fr; }
   .app-side { display: none; }
