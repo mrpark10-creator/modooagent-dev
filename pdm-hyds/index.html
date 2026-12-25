@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowPDM | 중소 제조사를 위한 경량 AI-PDM · 1주일 구축</title>
+<meta name="description" content="중소 제조사를 위한 경량 AI-PDM, FlowPDM. 도면·BOM·설계변경(ECN)을 1주일 표준 패키지로 구축하고, 기존 PDM은 교체 없이 AI 애드온으로 시작합니다. AutoCAD·Inventor·SOLIDWORKS 3대 CAD 연계.">
+<meta name="keywords" content="FlowPDM, 경량 PDM, 중소 제조사 PDM, 도면 관리, BOM 관리, ECN 설계변경, AI PDM, 기존 PDM 애드온, CAD 연계">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://[도메인]/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='5' fill='%230F2744'/%3E%3Crect x='6' y='7' width='16' height='2.6' rx='1' fill='%23fff'/%3E%3Crect x='6' y='12.7' width='12' height='2.6' rx='1' fill='%23fff'/%3E%3Crect x='6' y='18.4' width='8' height='2.6' rx='1' fill='%233B82F6'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FlowPDM">
+<meta property="og:title" content="FlowPDM | 중소 제조사를 위한 경량 AI-PDM · 1주일 구축">
+<meta property="og:description" content="도면·BOM·설계변경을 1주일 만에 하나로. 기존 PDM은 그대로, AI 애드온으로도 시작합니다.">
+<meta property="og:url" content="https://[도메인]/">
+<meta property="og:image" content="https://[도메인]/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Fonts: Pretendard 우선, 시스템 폴백 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>/* Pretendard 로드 실패 시에도 로컬 Noto Sans KR로 자연 폴백 */</style>
+<link rel="stylesheet" href="./styles.css">
+
+<!-- AEO / SEO 구조화 데이터 (자리표시자는 운영 반영 시 교체) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "모두에이전트",
+  "alternateName": "FlowPDM",
+  "url": "https://[도메인]/",
+  "logo": "https://[도메인]/logo.png",
+  "email": "[문의 이메일]",
+  "telephone": "[대표번호]",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[사업장 주소]",
+    "addressCountry": "KR"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FlowPDM",
+  "alternateName": "플로우PDM",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web, Windows",
+  "description": "중소 제조사를 위한 경량 AI-PDM. 도면·문서 버전 관리, 경량 BOM, 설계변경(ECN) 전자결재·배포, AI 자연어 도면 검색을 제공하며 신규 1주일 구축과 기존 PDM 무교체 AI 애드온 두 가지 방식으로 도입합니다.",
+  "featureList": [
+    "도면·문서 체크인/체크아웃 버전 관리",
+    "경량 BOM 관리",
+    "설계변경(ECN) 전자결재와 도면 배포",
+    "AI 자연어·유사 도면 검색",
+    "AutoCAD·Inventor·SOLIDWORKS 3대 CAD 연계",
+    "기존 PDM 무교체 AI 애드온"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "모두에이전트"
+  },
+  "offers": {
+    "@type": "Offer",
+    "availability": "https://schema.org/InStock",
+    "priceCurrency": "KRW",
+    "description": "팀 정액 구독 및 구축 범위별 견적 — 도입 상담 후 안내"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "정말 1주일 만에 구축되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "표준 옵션의 약 80%를 조립하고 맞춤 20%만 반영하는 1주일 구축 방법론 기준으로 5영업일입니다. 고객 환경과 이관 범위에 따라 달라지며, Day 0 진단에서 일정과 범위를 확정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지금 쓰는 PDM을 교체해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 기존 PDM 무교체 AI 애드온은 기존 DB와 파일서버를 그대로 두고 읽기 전용(Read-Only) 색인만 만들어 AI 검색·표제란 자동 입력·유사 도면 매칭을 얹습니다. 기존 PDM 중단 0일, 3주 일정으로 진행합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AutoCAD·Inventor·SOLIDWORKS와 연계되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세 CAD의 연계 기준을 갖추고 있습니다. AutoCAD는 표제란 ATTDEF 블록과 XRef, Inventor는 iProperties와 참조 구조, SOLIDWORKS는 Data Card와 설정(Configuration)을 활용합니다. 일반 Text로 표제란을 그린 도면은 AI OCR·VLM 판독으로 보완하며, 실제 연계 범위는 환경 진단 후 확정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기존 도면과 BOM 데이터는 어떻게 옮기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Day 0 진단에서 이관 범위를 정한 뒤 도면·BOM·ECN을 옮깁니다. 해지하거나 종료할 때는 표준 파일과 엑셀, 원본 폴더 구조로 전량 반출할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 기능은 지금 바로 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FlowPDM은 룰 기반 PDM 위에 AI 8대 기능을 단계적으로 출시합니다. 모든 AI 결과는 근거와 출처를 함께 표시하고, 사람이 확인한 뒤 확정하는 원칙을 지킵니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "도입 비용은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비용은 팀 정액 구독과 구축 범위에 따른 견적으로 안내합니다. 먼저 1시간 현황 진단을 진행하고, 그 결과를 바탕으로 범위와 견적을 제시합니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="FlowPDM 홈으로">
+      <svg class="brand-mark" viewBox="0 0 28 28" width="30" height="30" aria-hidden="true">
+        <rect width="28" height="28" rx="5" fill="#0F2744"/>
+        <rect x="6" y="7" width="16" height="2.6" rx="1" fill="#FFFFFF"/>
+        <rect x="6" y="12.7" width="12" height="2.6" rx="1" fill="#FFFFFF"/>
+        <rect x="6" y="18.4" width="8" height="2.6" rx="1" fill="#3B82F6"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">FlowPDM</span>
+        <span class="brand-sub">중소 제조사 경량 AI-PDM</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#solutions" data-nav>솔루션</a></li>
+        <li><a href="#features" data-nav>핵심기능</a></li>
+        <li><a href="#process" data-nav>구축방식</a></li>
+        <li><a href="#effects" data-nav>도입효과</a></li>
+        <li><a href="#roadmap" data-nav>로드맵</a></li>
+        <li><a href="#contact" data-nav>도입문의</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm header-cta" href="#contact">상담 신청</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-controls="mobileMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 모바일 메뉴 -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="모바일 메뉴">
+      <ul>
+        <li><a href="#solutions">솔루션</a></li>
+        <li><a href="#features">핵심기능</a></li>
+        <li><a href="#process">구축방식</a></li>
+        <li><a href="#effects">도입효과</a></li>
+        <li><a href="#roadmap">로드맵</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#contact">도입문의</a></li>
+      </ul>
+      <a class="btn btn-primary btn-block" href="#contact">도입 상담 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark"></span>중소 제조사를 위한 경량 AI-PDM</p>
+        <h1 id="heroTitle">도면·BOM·설계변경을<br><em>1주일</em> 만에 하나로.</h1>
+        <p class="hero-lead">
+          엑셀·공유폴더·카톡으로 흩어진 설계 데이터를 웹 기반 경량 PDM으로 한 흐름에 묶습니다.
+          새로 시작해도 <strong>1주일</strong>, 기존 PDM을 쓰고 있다면 <strong>교체 없이 AI만</strong> 얹습니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#contact">도입 상담 신청</a>
+          <a class="btn btn-outline btn-lg" href="#features">기능 살펴보기</a>
+        </div>
+        <ul class="hero-points" aria-label="핵심 강점">
+          <li>제조·R&amp;D 31년 현장 경험</li>
+          <li>3대 CAD 연계</li>
+          <li>기존 PDM 무교체 애드온</li>
+        </ul>
+      </div>
+
+      <!-- FlowPDM 화면 목업 (HTML/CSS/SVG) -->
+      <div class="hero-visual" role="img" aria-label="FlowPDM 파일관리 화면 목업: 도면 목록, 버전 상태, 도면 미리보기와 AI 검색 결과">
+        <div class="app-window">
+          <div class="app-top">
+            <div class="app-title"><span class="app-dot"></span>FlowPDM <span class="app-sep">/</span> 파일관리</div>
+            <div class="app-menu">
+              <span class="is-active">파일관리</span>
+              <span>검색관리</span>
+              <span>결재관리</span>
+              <span>관리자</span>
+            </div>
+          </div>
+          <div class="app-body">
+            <aside class="app-side">
+              <p class="side-label">프로젝트</p>
+              <ul class="tree">
+                <li class="tree-root is-open">2026_금형_브래킷</li>
+                <li class="is-selected">도면 <span>24</span></li>
+                <li>BOM <span>6</span></li>
+                <li>ECN <span>3</span></li>
+                <li>협력사 배포 <span>12</span></li>
+                <li class="tree-root">2025_프레스_금형</li>
+                <li class="tree-root">2025_지그</li>
+              </ul>
+            </aside>
+            <div class="app-main">
+              <div class="app-toolbar">
+                <span class="app-path">2026_금형_브래킷 / 도면</span>
+                <span class="app-search">조건 검색</span>
+              </div>
+              <div class="file-table">
+                <div class="file-row file-head">
+                  <span>파일</span><span>버전</span><span>상태</span><span>등록자</span>
+                </div>
+                <div class="file-row is-current">
+                  <span class="fname">BRK-0021_브래킷.dwg</span><span>Rev C</span><span><i class="chip chip-reg">등록</i></span><span>김OO</span>
+                </div>
+                <div class="file-row">
+                  <span class="fname">BRK-0021_브래킷.dwg</span><span>Rev B</span><span><i class="chip chip-edit">수정중</i></span><span>박OO</span>
+                </div>
+                <div class="file-row">
+                  <span class="fname">BRK-0021_조립도.dwg</span><span>Rev A</span><span><i class="chip chip-reg">등록</i></span><span>김OO</span>
+                </div>
+                <div class="file-row">
+                  <span class="fname">BRK-0021_BOM.xlsx</span><span>v4</span><span><i class="chip chip-local">로컬</i></span><span>이OO</span>
+                </div>
+              </div>
+              <div class="app-preview">
+                <div class="preview-head">
+                  <span>BRK-0021 Rev C · 미리보기</span>
+                  <span class="chip chip-reg">승인 완료</span>
+                </div>
+                <svg class="dwg" viewBox="0 0 340 128" aria-hidden="true">
+                  <!-- L 브래킷 도면 -->
+                  <g fill="none" stroke="#0F2744" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M62 104 V34 H236 V54 H102 V104 Z"/>
+                    <circle cx="118" cy="44" r="4.2"/>
+                    <circle cx="152" cy="44" r="4.2"/>
+                    <circle cx="186" cy="44" r="4.2"/>
+                    <circle cx="82" cy="88" r="4.2"/>
+                  </g>
+                  <g fill="none" stroke="#1D4ED8" stroke-width="1">
+                    <path d="M62 114 H102" />
+                    <path d="M62 111 V117 M102 111 V117"/>
+                    <path d="M246 34 V54"/>
+                    <path d="M243 34 H249 M243 54 H249"/>
+                    <path d="M112 22 V28 M152 22 V28 M186 22 V28"/>
+                    <path d="M112 25 H186"/>
+                  </g>
+                  <g fill="#1D4ED8" font-size="9" font-family="Arial, sans-serif">
+                    <text x="64" y="124">40</text>
+                    <text x="252" y="48">t=2.0</text>
+                    <text x="136" y="20">PCD 34 ×3</text>
+                  </g>
+                  <g fill="#64748B" font-size="8" font-family="Arial, sans-serif">
+                    <text x="262" y="96">DWG · SUS304</text>
+                    <text x="262" y="108">1 : 2</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="app-ai">
+                <span class="ai-tag">AI</span>
+                <span class="ai-q">작년 SUS304 브래킷 도면</span>
+                <span class="ai-a">BRK-0021 Rev C · 유사도 94% · 출처 2건</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ METRICS STRIP ============ -->
+  <section class="metrics-strip" aria-label="FlowPDM 핵심 지표">
+    <div class="container metrics-grid">
+      <div class="metric">
+        <p class="metric-num">1<span>주일</span></p>
+        <p class="metric-label">신규 구축 표준 기간</p>
+        <p class="metric-note">표준 옵션 조립 기준 5영업일</p>
+      </div>
+      <div class="metric">
+        <p class="metric-num">3<span>대 CAD</span></p>
+        <p class="metric-label">AutoCAD · Inventor · SOLIDWORKS</p>
+        <p class="metric-note">연계 범위는 환경 진단 후 확정</p>
+      </div>
+      <div class="metric">
+        <p class="metric-num">무교체</p>
+        <p class="metric-label">기존 PDM 그대로 AI 애드온</p>
+        <p class="metric-note">읽기 전용 색인 · 원본 무변경</p>
+      </div>
+      <div class="metric">
+        <p class="metric-num">8<span>종</span></p>
+        <p class="metric-label">AI 업그레이드 기능</p>
+        <p class="metric-note">단계 출시(로드맵 기준)</p>
+      </div>
+    </div>
+    <div class="container">
+      <p class="metrics-foot">표시된 기간·범위는 표준 구성 기준이며, 고객 환경과 이관 범위에 따라 진단 후 확정합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 SOLUTIONS ============ -->
+  <section class="section" id="solutions" aria-labelledby="solutionsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">01</span>SOLUTIONS</p>
+        <h2 id="solutionsTitle">중소 제조의 설계 데이터,<br class="pc-only"> 지금 환경에 맞는 지점부터 시작합니다.</h2>
+        <p class="section-lead">신규 도입, 기존 PDM 활용, CAD 연계, 표준화 컨설팅 — 네 가지 방식으로 해결합니다.</p>
+      </div>
+
+      <div class="solutions-grid">
+        <article class="solution-card">
+          <div class="solution-top">
+            <span class="num-badge">01</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+          </div>
+          <h3>경량 AI-PDM 구축</h3>
+          <p class="card-desc">도면·문서 버전 관리, 경량 BOM, ECN 전자결재를 1주일 표준 패키지로 구축합니다.</p>
+          <ul class="check-list">
+            <li>체크인·체크아웃 버전 관리, 파일 상태 한눈에</li>
+            <li>엑셀 연동 경량 BOM · ECN 결재와 도면 배포</li>
+            <li>기존 도면·BOM·ECN 이관과 교육 포함</li>
+          </ul>
+        </article>
+
+        <article class="solution-card">
+          <div class="solution-top">
+            <span class="num-badge">02</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M9 11h6M9 8h3"/></svg>
+          </div>
+          <h3>기존 PDM 무교체 AI 애드온</h3>
+          <p class="card-desc">쓰고 있는 PDM은 그대로 두고, 읽기 전용 색인으로 AI 두뇌만 얹습니다.</p>
+          <ul class="check-list">
+            <li>기존 DB·파일서버 무변경 (Read-Only)</li>
+            <li>쌓인 도면·ECN 이력이 그대로 검색 지식으로</li>
+            <li>자연어 검색·표제란 자동 입력·유사 도면 매칭</li>
+          </ul>
+        </article>
+
+        <article class="solution-card">
+          <div class="solution-top">
+            <span class="num-badge">03</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="M4 7l8 4 8-4M12 11v10"/><path d="M8 14.5v5"/></svg>
+          </div>
+          <h3>3대 CAD · 도면 자동화 연계</h3>
+          <p class="card-desc">AutoCAD·Inventor·SOLIDWORKS의 속성과 참조 구조를 그대로 연결합니다.</p>
+          <ul class="check-list">
+            <li>표제란 ATTDEF · iProperties · Data Card 연계</li>
+            <li>벡터 PDF → AutoCAD 2D(.dxf/.dwg) 변환</li>
+            <li>스캔 PDF → BOM·견적 초안, 표준품 3D 생성</li>
+          </ul>
+        </article>
+
+        <article class="solution-card">
+          <div class="solution-top">
+            <span class="num-badge">04</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="18" cy="19" r="2.5"/></svg>
+          </div>
+          <h3>제조IT 표준화 · AI 전환 컨설팅</h3>
+          <p class="card-desc">도면·BOM·ECN 표준 절차와 AI 전환 로드맵을 1주일 구축 방법론으로 정리합니다.</p>
+          <ul class="check-list">
+            <li>고객 시스템 환경 체크리스트·과금 기준</li>
+            <li>1주일 구축 방법론 · 표준 절차서</li>
+            <li>바이브코딩 거버넌스 · AX 전환 가이드</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 FEATURES TABS ============ -->
+  <section class="section section-soft" id="features" aria-labelledby="featuresTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">02</span>CORE FEATURES</p>
+        <h2 id="featuresTitle">현장에서 매일 쓰는 기능부터.</h2>
+        <p class="section-lead">탐색기 방식 화면 그대로, 설계자·생산·영업이 같은 도면을 봅니다. 새로 배울 것이 적습니다.</p>
+      </div>
+
+      <div class="feature-tabs">
+        <div class="tab-list" role="tablist" aria-label="FlowPDM 핵심 기능">
+          <button class="tab-btn is-active" id="tab-1" role="tab" aria-selected="true" aria-controls="panel-1" tabindex="0" type="button">도면·BOM·리비전 관리</button>
+          <button class="tab-btn" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1" type="button">결재·승인 워크플로우</button>
+          <button class="tab-btn" id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1" type="button">AI 자연어 도면 검색</button>
+          <button class="tab-btn" id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1" type="button">현장 조회·품질 증빙</button>
+        </div>
+
+        <!-- Panel 1 -->
+        <div class="tab-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+          <div class="panel-copy">
+            <h3>누가 어떤 파일을 고치는지, 상태로 보여 줍니다</h3>
+            <p>체크아웃–편집–체크인 흐름으로 도면을 관리하고, 체크인할 때마다 변경 이력이 버전으로 남습니다. 최신본은 언제나 서버의 ‘등록’ 상태 하나입니다.</p>
+            <ul class="check-list">
+              <li>파일 상태 구분 — <strong>로컬 · 수정중 · 등록</strong></li>
+              <li>프로젝트 등록 시 하위 폴더 자동 생성, 프로젝트 복사로 새 프로젝트 시작</li>
+              <li>기간·상태·등록자 조건 검색과 CAD 없이 보는 미리보기</li>
+              <li>경량 BOM — 엑셀 업로드·다운로드, 다단계 BOM 조회</li>
+            </ul>
+          </div>
+          <div class="panel-visual" aria-hidden="true">
+            <div class="mini-window">
+              <div class="mini-head"><span>파일 이력 · BRK-0021_브래킷.dwg</span><span class="chip chip-reg">등록</span></div>
+              <div class="mini-body">
+                <div class="file-row is-current"><span class="fname">Rev C</span><span>2026-12-24</span><span><i class="chip chip-reg">등록</i></span><span>김OO</span></div>
+                <div class="file-row"><span class="fname">Rev B</span><span>2026-11-02</span><span><i class="chip chip-local">이전</i></span><span>박OO</span></div>
+                <div class="file-row"><span class="fname">Rev A</span><span>2026-08-19</span><span><i class="chip chip-local">이전</i></span><span>김OO</span></div>
+              </div>
+              <div class="mini-foot">
+                <div class="bom-line"><span>BRK-0021</span><span>브래킷 · SUS304 · t2.0</span><span>× 4</span></div>
+                <div class="bom-line"><span>BRK-0022</span><span>볼트 · M6 × 16</span><span>× 8</span></div>
+                <div class="bom-line"><span>BRK-0023</span><span>와셔 · M6</span><span>× 8</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <div class="panel-copy">
+            <h3>승인된 최신본만 현장과 협력사로 나갑니다</h3>
+            <p>체크인된 ‘등록’ 상태의 자료만 결재를 요청할 수 있습니다. 결재 그룹을 골라 상신하면 승인 또는 반려, 승인된 도면만 배포로 이어집니다.</p>
+            <ul class="check-list">
+              <li>결재할 파일 선택 → 결재 그룹 선택 → 상신 → 승인·반려</li>
+              <li>승인된 최신본만 배포, 배포 알림</li>
+              <li>설계변경(ECN) 요청·사유·영향 기록</li>
+              <li>결재 전 누락·과거 클레임 경고 (AI 단계)</li>
+            </ul>
+          </div>
+          <div class="panel-visual" aria-hidden="true">
+            <div class="mini-window">
+              <div class="mini-head"><span>결재 상신 · ECN-2026-0012</span><span class="chip chip-edit">결재 중</span></div>
+              <div class="mini-body">
+                <div class="approval-steps">
+                  <span class="step done">상신</span>
+                  <span class="step done">검토</span>
+                  <span class="step active">승인</span>
+                  <span class="step">배포</span>
+                </div>
+                <div class="approval-doc">
+                  <p class="doc-title">BRK-0021 Rev B → Rev C</p>
+                  <p class="doc-desc">홀 직경 Ø14 → Ø16 변경, SUS304 t2.0 유지</p>
+                  <p class="doc-meta">첨부 도면 2건 · 상위 BOM 1건 · 결재자 2명</p>
+                </div>
+                <div class="approval-note"><span class="ai-tag">AI</span> 변경 부위 1건 · 영향 조립품 1건 · 과거 유사 변경 2건</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3 -->
+        <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <div class="panel-copy">
+            <h3>파일명을 몰라도, 현장의 말로 찾습니다</h3>
+            <p>형상·치수·표제란·ECN·PDF 본문을 함께 색인해 유사 후보를 찾아 줍니다. 근거가 없으면 답하지 않고, 모든 답변에 출처를 표시합니다.</p>
+            <ul class="check-list">
+              <li>“작년 SUS304 브래킷 도면” 같은 자연어 질문</li>
+              <li>유사 후보 TOP 3 — 유사도·치수 차이·과거 단가 비교</li>
+              <li>도면·ECN 번호 출처 100% 표시, 추측 0건 원칙</li>
+              <li>체크인 시 표제란·주석 자동 입력 (사람 확인 후 확정)</li>
+            </ul>
+          </div>
+          <div class="panel-visual" aria-hidden="true">
+            <div class="mini-window">
+              <div class="mini-head"><span>AI 검색</span><span class="chip chip-ai">출처 2건</span></div>
+              <div class="mini-body">
+                <div class="ai-query">Q. 작년 SUS304 브래킷 도면</div>
+                <div class="ai-results">
+                  <div class="ai-result is-best">
+                    <div class="ai-result-top"><strong>BRK-0021 Rev C</strong><span>유사도 94%</span></div>
+                    <p>브래킷 · SUS304 · t2.0 · Ø16 ×3</p>
+                  </div>
+                  <div class="ai-result">
+                    <div class="ai-result-top"><strong>BRK-0018 Rev B</strong><span>유사도 81%</span></div>
+                    <p>브래킷 · SUS304 · t2.0 · Ø14 ×3</p>
+                  </div>
+                  <div class="ai-result">
+                    <div class="ai-result-top"><strong>BRK-0014 Rev A</strong><span>유사도 76%</span></div>
+                    <p>브래킷 · SUS304 · t2.5 · Ø12 ×2</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4 -->
+        <div class="tab-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+          <div class="panel-copy">
+            <h3>영업·구매·생산도 CAD 없이 최신 도면을 봅니다</h3>
+            <p>파일을 선택하면 하단 탭에서 도면을 바로 확인합니다. 버전·결재·배포 이력이 남아 현장 품질 증빙의 근거가 됩니다.</p>
+            <ul class="check-list">
+              <li>Viewer(현장 조회) 무제한 무료</li>
+              <li>CAD 없이 바로 보는 미리보기</li>
+              <li>파일 상태·버전·결재 이력 자동 기록</li>
+              <li>현장 QR·품질 증빙 연계는 요구사항 확인 후 범위 확정</li>
+            </ul>
+          </div>
+          <div class="panel-visual" aria-hidden="true">
+            <div class="mini-window">
+              <div class="mini-head"><span>현장 조회 · BRK-0021 Rev C</span><span class="chip chip-reg">승인 완료</span></div>
+              <div class="mini-body viewer-body">
+                <svg class="dwg dwg-sm" viewBox="0 0 340 128">
+                  <g fill="none" stroke="#0F2744" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M62 104 V34 H236 V54 H102 V104 Z"/>
+                    <circle cx="118" cy="44" r="4.2"/><circle cx="152" cy="44" r="4.2"/>
+                    <circle cx="186" cy="44" r="4.2"/><circle cx="82" cy="88" r="4.2"/>
+                  </g>
+                  <g fill="#64748B" font-size="8" font-family="Arial, sans-serif">
+                    <text x="250" y="92">BRK-0021 · Rev C</text>
+                    <text x="250" y="104">승인 2026-12-24</text>
+                  </g>
+                </svg>
+                <div class="qr-box">
+                  <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true">
+                    <rect x="2" y="2" width="9" height="9" fill="none" stroke="#0F2744" stroke-width="2"/>
+                    <rect x="21" y="2" width="9" height="9" fill="none" stroke="#0F2744" stroke-width="2"/>
+                    <rect x="2" y="21" width="9" height="9" fill="none" stroke="#0F2744" stroke-width="2"/>
+                    <rect x="14" y="14" width="4" height="4" fill="#0F2744"/>
+                    <rect x="21" y="21" width="4" height="4" fill="#0F2744"/>
+                    <rect x="14" y="24" width="4" height="4" fill="#0F2744"/>
+                  </svg>
+                  <div><strong>현장 QR</strong><span>도입 협의 옵션</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 PROCESS ============ -->
+  <section class="section" id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">03</span>HOW WE BUILD</p>
+        <h2 id="processTitle">구축 방식은 두 가지,<br class="pc-only"> 진행 절차는 하나.</h2>
+        <p class="section-lead">신규 도입과 기존 PDM 활용 중 지금 환경에 맞는 쪽을 Day 0 진단에서 함께 정합니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table">
+          <caption class="sr-only">신규 FlowPDM 1주일 구축과 기존 PDM 무교체 AI 애드온 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col" class="th-primary">신규 FlowPDM 1주일 구축</th>
+              <th scope="col">기존 PDM 무교체 AI 애드온</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">적합한 기업</th>
+              <td data-label="신규 FlowPDM 1주일 구축">도면·BOM·ECN을 공유폴더와 엑셀로 관리하는 중소 제조사</td>
+              <td data-label="기존 PDM 무교체 AI 애드온">PDM을 오래 써서 도면·ECN 이력이 이미 쌓인 기업</td>
+            </tr>
+            <tr>
+              <th scope="row">방식</th>
+              <td data-label="신규 FlowPDM 1주일 구축">표준 옵션 약 80% 조립 + 맞춤 20% 반영</td>
+              <td data-label="기존 PDM 무교체 AI 애드온">기존 DB·파일서버는 그대로, 읽기 전용 색인만 추가</td>
+            </tr>
+            <tr>
+              <th scope="row">기간</th>
+              <td data-label="신규 FlowPDM 1주일 구축">표준 5영업일 (Day 0 진단 포함)</td>
+              <td data-label="기존 PDM 무교체 AI 애드온">3주 · 기존 PDM 중단 0일</td>
+            </tr>
+            <tr>
+              <th scope="row">기존 데이터</th>
+              <td data-label="신규 FlowPDM 1주일 구축">도면·BOM·ECN 이관과 교육 포함</td>
+              <td data-label="기존 PDM 무교체 AI 애드온">원본 무변경, 기존 이력을 그대로 색인</td>
+            </tr>
+            <tr>
+              <th scope="row">주요 결과</th>
+              <td data-label="신규 FlowPDM 1주일 구축">버전 관리·경량 BOM·ECN 결재·배포 + AI 기능 단계 확장</td>
+              <td data-label="기존 PDM 무교체 AI 애드온">자연어 검색·표제란 자동 입력·유사 도면 매칭부터</td>
+            </tr>
+            <tr>
+              <th scope="row">비용 안내</th>
+              <td data-label="신규 FlowPDM 1주일 구축">팀 정액 구독 + 구축 범위 견적 (상담 후 안내)</td>
+              <td data-label="기존 PDM 무교체 AI 애드온">PoC 후 구축 견적 (상담 후 안내)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="timeline-head">
+        <h3 class="sub-title">신규 구축 5단계</h3>
+        <p class="sub-lead">각 단계는 완료 기준(Gate)을 통과해야 다음으로 넘어갑니다.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="tl-step">
+          <span class="tl-num">01</span>
+          <p class="tl-day">Day 0</p>
+          <h4>진단</h4>
+          <p>도면 폴더·BOM·ECN 현황을 확인하고 사고 위험과 개선안을 정리합니다.</p>
+        </li>
+        <li class="tl-step">
+          <span class="tl-num">02</span>
+          <p class="tl-day">Day 1</p>
+          <h4>설계 확정</h4>
+          <p>조직·결재·문서·엑셀·AI·알림 6개 옵션 블록을 확정합니다. (Gate 1)</p>
+        </li>
+        <li class="tl-step">
+          <span class="tl-num">03</span>
+          <p class="tl-day">Day 2</p>
+          <h4>조립·연계</h4>
+          <p>표준 모듈을 조립하고 CAD 연계와 도면 이관을 진행합니다.</p>
+        </li>
+        <li class="tl-step">
+          <span class="tl-num">04</span>
+          <p class="tl-day">Day 3–4</p>
+          <h4>현장 검증</h4>
+          <p>고객 샘플 데이터로 시연·교육을 하고 맞춤 20%를 반영합니다. (Gate 2·3)</p>
+        </li>
+        <li class="tl-step">
+          <span class="tl-num">05</span>
+          <p class="tl-day">Day 5 이후</p>
+          <h4>안정화</h4>
+          <p>운영에 정착시키고 주 1회 피드백으로 AI 기능을 단계 확장합니다.</p>
+        </li>
+      </ol>
+      <p class="timeline-foot">기존 PDM 애드온 트랙은 별도 3주 일정으로 진행하며, Day 0 진단에서 일정과 범위를 확정합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 EFFECTS ============ -->
+  <section class="section section-soft" id="effects" aria-labelledby="effectsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">04</span>WHY FLOWPDM</p>
+        <h2 id="effectsTitle">PDM을 도입하지 않는 5가지 이유,<br class="pc-only"> FlowPDM의 해법.</h2>
+        <p class="section-lead">MFG 설문(제조 CAD 종사자 432명, 2022) — 별도 도면관리 솔루션 미사용 <strong>76.15%</strong>, 향후 도입·검토 의향 <strong>82%</strong>. 미도입 사유는 정보 부족 54%, 적합한 솔루션 부재 23%였습니다.</p>
+      </div>
+
+      <ol class="barrier-list">
+        <li class="barrier-row">
+          <span class="barrier-num">01</span>
+          <div class="barrier-problem">
+            <h3>체감 ROI 부재, 수천만 원대 도입비와 숨은 비용</h3>
+            <p>도입 효과가 숫자로 보이지 않으면 결재가 나지 않습니다.</p>
+          </div>
+          <div class="barrier-solution">
+            <span class="sol-tag">해법</span>
+            <p><strong>1시간 현황 진단</strong>으로 사고 위험 3개와 예상 손실액을 먼저 계산합니다. 진단 비용은 파일럿 계약 시 전액 크레딧됩니다.</p>
+          </div>
+        </li>
+        <li class="barrier-row">
+          <span class="barrier-num">02</span>
+          <div class="barrier-problem">
+            <h3>체크인·속성 수기 입력, 기존 도면 이관 부담</h3>
+            <p>등록 자체가 번거로우면 설계자가 쓰지 않습니다. 일반 Text 표제란 도면도 많습니다.</p>
+          </div>
+          <div class="barrier-solution">
+            <span class="sol-tag">해법</span>
+            <p><strong>폴더째 등록 + AI 표제란·주석 자동 입력</strong>(사람 확인 후 확정). 기존 도면은 일괄 이관합니다.</p>
+          </div>
+        </li>
+        <li class="barrier-row">
+          <span class="barrier-num">03</span>
+          <div class="barrier-problem">
+            <h3>IT 전담 인력 부재, 공급사 이탈 우려</h3>
+            <p>도입 후 운영을 맡을 사람이 없고, 업체가 사라질까 봐 두렵습니다.</p>
+          </div>
+          <div class="barrier-solution">
+            <span class="sol-tag">해법</span>
+            <p><strong>세팅·이관·운영 대행 패키지</strong>로 1주일 안에 시작합니다. 파일럿 기준 위약금 0, 종료 시 데이터 전량 반출.</p>
+          </div>
+        </li>
+        <li class="barrier-row">
+          <span class="barrier-num">04</span>
+          <div class="barrier-problem">
+            <h3>폴더·엑셀·카톡 관성, 정보 부족</h3>
+            <p>“일단 굴러간다”는 생각과, 무엇이 우리에게 맞는지 모른다는 답답함.</p>
+          </div>
+          <div class="barrier-solution">
+            <span class="sol-tag">해법</span>
+            <p><strong>고객 샘플로 3일 내 사고 재현 시연</strong>. 표준 폴더·명명규칙을 기본으로 제공해 첫날부터 쓸 수 있게 합니다.</p>
+          </div>
+        </li>
+        <li class="barrier-row">
+          <span class="barrier-num">05</span>
+          <div class="barrier-problem">
+            <h3>중소는 가격·인력, 중견은 ERP/MES 연동·이관 리스크</h3>
+            <p>규모에 따라 막히는 지점이 다릅니다.</p>
+          </div>
+          <div class="barrier-solution">
+            <span class="sol-tag">해법</span>
+            <p><strong>팀 정액 구독 + 단계적 연계</strong>(CAD API·ERP/MES). 이관 범위는 진단 후 확정합니다.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="outcome-block">
+        <div class="outcome-head">
+          <h3>도입 후 기대 효과</h3>
+          <span class="badge-target">목표 지표 · 파일럿에서 실측</span>
+        </div>
+        <div class="outcome-grid">
+          <div class="outcome-card">
+            <p class="outcome-kicker">출도 사고</p>
+            <p class="outcome-value">승인된 최신본만 배포</p>
+            <p class="outcome-desc">등록 상태의 도면만 결재를 거쳐 현장·협력사로 나갑니다.</p>
+          </div>
+          <div class="outcome-card">
+            <p class="outcome-kicker">도면·이력 검색</p>
+            <p class="outcome-value">3분 → 30초 <span class="badge-goal">목표</span></p>
+            <p class="outcome-desc">파일명·품번을 몰라도 자연어와 유사도로 찾습니다.</p>
+          </div>
+          <div class="outcome-card">
+            <p class="outcome-kicker">ECN 결재 리드타임</p>
+            <p class="outcome-value">3일 → 1일 <span class="badge-goal">목표</span></p>
+            <p class="outcome-desc">변경 부위 자동 비교와 영향 3줄 요약으로 검토를 줄입니다.</p>
+          </div>
+          <div class="outcome-card">
+            <p class="outcome-kicker">설계 재사용</p>
+            <p class="outcome-value">표준 부품 재사용</p>
+            <p class="outcome-desc">표준 폴더·표준 부품으로 같은 도면을 다시 그리지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="trust-strip" aria-label="신뢰 근거">
+        <li><strong>31년</strong><span>제조·R&amp;D 현장 경험</span></li>
+        <li><strong>1주일</strong><span>표준 산출물 기반 구축</span></li>
+        <li><strong>전량 반출</strong><span>해지 시 데이터·위약금 0</span></li>
+        <li><strong>Read-Only</strong><span>기존 PDM 원본 무변경</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 05 ROADMAP ============ -->
+  <section class="section" id="roadmap" aria-labelledby="roadmapTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">05</span>ROADMAP</p>
+        <h2 id="roadmapTitle">준비한 것과, 다음에 할 것.</h2>
+        <p class="section-lead">확정된 사실과 계획을 구분해 표시했습니다.</p>
+      </div>
+
+      <div class="history">
+        <div class="history-year">
+          <p class="year">2026</p>
+          <p class="year-sub">준비 이력</p>
+        </div>
+        <ul class="history-list">
+          <li>
+            <span class="h-date">2026.12</span>
+            <div>
+              <h3>FlowPDM 제품명 확정 · 제품소개서 v2 완성</h3>
+              <p>설계 데이터 관리에서 AI Agent 자동화까지 — 제품 소개서 39쪽, AI 업그레이드 8대 기능 정리.</p>
+            </div>
+          </li>
+          <li>
+            <span class="h-date">2026.12</span>
+            <div>
+              <h3>3대 CAD 연계 기준 · 국내 PDM 시장 조사</h3>
+              <p>AutoCAD·Inventor·SOLIDWORKS 연계 기준과 국내 도면관리·PDM 경쟁사 비교표 정리.</p>
+            </div>
+          </li>
+          <li>
+            <span class="h-date">2026.12</span>
+            <div>
+              <h3>도면 자동화 개선 절차·실행 계획 수립</h3>
+              <p>벡터 PDF → AutoCAD 2D 변환, 스캔 PDF → 표준품 3D 자동 생성, 비표준품은 견적·밑그림으로 우회.</p>
+            </div>
+          </li>
+          <li>
+            <span class="h-date">2026.12</span>
+            <div>
+              <h3>1주일 구축 방법론 · 고객 환경 체크리스트 제정</h3>
+              <p>옵션 6블록 조립 방식, 표준 산출물, 고객 시스템 환경 체크리스트와 과금 기준을 문서 표준으로 정리.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="history history-plan">
+        <div class="history-year">
+          <p class="year">다음</p>
+          <p class="year-sub">계획</p>
+        </div>
+        <ul class="history-list">
+          <li>
+            <span class="h-date">계획</span>
+            <div>
+              <h3>AI 8대 기능 · PDF 도면 자동화 단계 출시</h3>
+              <p>Phase 0~3, 단계별 완료 기준(Gate)을 통과할 때 다음 단계로 진행합니다.</p>
+              <span class="badge-plan">일정 미확정</span>
+            </div>
+          </li>
+          <li>
+            <span class="h-date">계획</span>
+            <div>
+              <h3>파일럿 3곳 확보 → 익명 레퍼런스 공개</h3>
+              <p>업종·규모·개선 전후를 익명으로 소개합니다. 현재 등록된 공개 도입 사례는 준비 중입니다.</p>
+              <span class="badge-plan">도입 사례 준비 중</span>
+            </div>
+          </li>
+          <li>
+            <span class="h-date">계획</span>
+            <div>
+              <h3>스마트공장 · 바우처 등 지원사업 연계</h3>
+              <p>지원사업 활용 가능 여부는 사업 공고 기준에 따라 상담 시 확인해 드립니다.</p>
+              <span class="badge-plan">공고 확인</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="maker-note">
+        <div class="maker-mark" aria-hidden="true">F</div>
+        <div>
+          <p class="maker-role">만드는 사람</p>
+          <p class="maker-desc"><strong>[대표자명]</strong> — 제조·R&amp;D 31년 현장 경험을 바탕으로, 도면 사고가 실제로 일어나는 지점부터 FlowPDM을 만듭니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 FAQ ============ -->
+  <section class="section section-faq" id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">06</span>FAQ</p>
+        <h2 id="faqTitle">도입 전에 망설이는 것들.</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3 class="faq-q">
+            <button class="faq-btn" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+              <span>정말 1주일 만에 구축되나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+            <p>표준 옵션의 약 80%를 조립하고 맞춤 20%만 반영하는 1주일 구축 방법론 기준으로 5영업일입니다. 고객 환경과 이관 범위에 따라 달라지며, Day 0 진단에서 일정과 범위를 확정합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-q">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+              <span>지금 쓰는 PDM을 교체해야 하나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+            <p>아니요. 기존 PDM 무교체 AI 애드온은 기존 DB와 파일서버를 그대로 두고 읽기 전용(Read-Only) 색인만 만들어 AI 검색·표제란 자동 입력·유사 도면 매칭을 얹습니다. 기존 PDM 중단 0일, 3주 일정으로 진행합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-q">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+              <span>AutoCAD·Inventor·SOLIDWORKS와 연계되나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+            <p>세 CAD의 연계 기준을 갖추고 있습니다. AutoCAD는 표제란 ATTDEF 블록과 XRef, Inventor는 iProperties와 참조 구조, SOLIDWORKS는 Data Card와 설정(Configuration)을 활용합니다. 일반 Text로 표제란을 그린 도면은 AI OCR·VLM 판독으로 보완하며, 실제 연계 범위는 환경 진단 후 확정합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-q">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+              <span>기존 도면과 BOM 데이터는 어떻게 옮기나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+            <p>Day 0 진단에서 이관 범위를 정한 뒤 도면·BOM·ECN을 옮깁니다. 해지하거나 종료할 때는 표준 파일과 엑셀, 원본 폴더 구조로 전량 반출할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-q">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+              <span>AI 기능은 지금 바로 쓸 수 있나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+            <p>FlowPDM은 룰 기반 PDM 위에 AI 8대 기능을 단계적으로 출시합니다. 모든 AI 결과는 근거와 출처를 함께 표시하고, 사람이 확인한 뒤 확정하는 원칙을 지킵니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-q">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+              <span>도면 보안은 어떻게 관리되나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+            <p>사용자 권한과 접근·사용 이력을 기록하고, 사내망 또는 클라우드 배치를 상담 시 선택합니다. AI 애드온은 원본을 변경하지 않는 읽기 전용 구조이며, 외부 학습에 데이터를 쓰지 않는 것을 원칙으로 합니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <h3 class="faq-q">
+            <button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+              <span>도입 비용은 어떻게 되나요?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="faq-a" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden>
+            <p>비용은 팀 정액 구독과 구축 범위에 따른 견적으로 안내합니다. 먼저 1시간 현황 진단을 진행하고, 그 결과를 바탕으로 범위와 견적을 제시합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 CONTACT ============ -->
+  <section class="section section-contact" id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-num">07</span>CONTACT</p>
+        <h2 id="contactTitle">도입 문의</h2>
+        <p class="section-lead">지금 상황을 알려 주시면, 필요한 방식(신규 구축·애드온·CAD 연계)부터 함께 정리해 드립니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3 class="contact-sub">상담은 이렇게 진행됩니다</h3>
+          <ol class="contact-flow">
+            <li><span>01</span><div><strong>문의 접수</strong><p>남겨 주신 내용을 확인하고 회신드립니다.</p></div></li>
+            <li><span>02</span><div><strong>1시간 현황 진단</strong><p>도면 폴더·BOM·ECN을 보고 사고 위험과 개선안을 정리합니다.</p></div></li>
+            <li><span>03</span><div><strong>3일 내 샘플 시연</strong><p>고객 도면 샘플로 실제 화면을 보여 드립니다.</p></div></li>
+            <li><span>04</span><div><strong>파일럿 → 정식 구독</strong><p>3개월 파일럿 후 정식 전환 여부를 결정합니다.</p></div></li>
+          </ol>
+
+          <div class="contact-type">
+            <h3 class="contact-sub">어떤 방식이 맞는지 모르겠다면</h3>
+            <p class="contact-type-q">지금 상황에 가장 가까운 것은?</p>
+            <div class="type-options" role="group" aria-label="도입 유형 간단 진단">
+              <button type="button" class="type-btn" data-type="light-pdm">도면·BOM을 공유폴더와 엑셀로 관리</button>
+              <button type="button" class="type-btn" data-type="addon">기존 PDM을 오래 써서 이력이 쌓임</button>
+              <button type="button" class="type-btn" data-type="cad-auto">CAD·도면 변환 자동화가 먼저 필요</button>
+              <button type="button" class="type-btn" data-type="consulting">표준화·AI 전환 로드맵이 필요</button>
+            </div>
+            <div class="type-result" id="typeResult" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <dl class="contact-channels">
+            <div><dt>전화</dt><dd>[대표번호]</dd></div>
+            <div><dt>이메일</dt><dd>[문의 이메일]</dd></div>
+            <div><dt>운영시간</dt><dd>평일 09:00–18:00 <span class="ph-inline">[확정 필요]</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form id="contactForm" class="contact-form" novalidate>
+            <h3 class="form-title">도입 상담 신청</h3>
+            <p class="form-note"><span class="req">*</span> 표시는 필수 항목입니다.</p>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="company">회사명 <span class="req">*</span></label>
+                <input type="text" id="company" name="company" autocomplete="organization" placeholder="예: (주)○○정밀" aria-describedby="err-company" required>
+                <p class="field-error" id="err-company" hidden></p>
+              </div>
+              <div class="field">
+                <label for="name">담당자 <span class="req">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="이름" aria-describedby="err-name" required>
+                <p class="field-error" id="err-name" hidden></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="phone">연락처 <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000" aria-describedby="err-phone" required>
+                <p class="field-error" id="err-phone" hidden></p>
+              </div>
+              <div class="field">
+                <label for="email">이메일</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="name@company.co.kr" aria-describedby="err-email">
+                <p class="field-error" id="err-email" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="interest">관심 유형 <span class="req">*</span></label>
+              <select id="interest" name="interest" aria-describedby="err-interest" required>
+                <option value="">선택해 주세요</option>
+                <option value="light-pdm">경량 AI-PDM 1주일 구축</option>
+                <option value="addon">기존 PDM 무교체 AI 애드온</option>
+                <option value="cad-auto">3대 CAD · 도면 자동화 연계</option>
+                <option value="consulting">제조IT 표준화 · AI 전환 컨설팅</option>
+                <option value="undecided">아직 결정 전 — 상담 후 결정</option>
+              </select>
+              <p class="field-error" id="err-interest" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="env">현재 CAD / PDM 환경</label>
+              <textarea id="env" name="env" rows="3" placeholder="예: AutoCAD 2024, SOLIDWORKS 2022 사용. 공유폴더와 엑셀로 도면·BOM 관리 중."></textarea>
+            </div>
+
+            <div class="consent">
+              <label class="checkbox-label" for="consent">
+                <input type="checkbox" id="consent" name="consent" aria-describedby="err-consent">
+                <span><strong>개인정보 수집·이용에 동의합니다.</strong> <span class="req">*</span></span>
+              </label>
+              <p class="consent-detail">수집 항목: 회사명, 담당자, 연락처, 이메일 · 목적: 도입 상담 및 안내 · 보유 기간: 상담 완료 후 1년 <span class="ph-inline">[운영 반영 전 확정]</span></p>
+              <p class="field-error" id="err-consent" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block">상담 신청하기</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="#top" aria-label="FlowPDM 홈으로">
+          <svg class="brand-mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <rect width="28" height="28" rx="5" fill="#FFFFFF"/>
+            <rect x="6" y="7" width="16" height="2.6" rx="1" fill="#0F2744"/>
+            <rect x="6" y="12.7" width="12" height="2.6" rx="1" fill="#0F2744"/>
+            <rect x="6" y="18.4" width="8" height="2.6" rx="1" fill="#1D4ED8"/>
+          </svg>
+          <span class="brand-text"><span class="brand-name">FlowPDM</span></span>
+        </a>
+        <p>중소 제조사를 위한 경량 AI-PDM.<br>도면·BOM·설계변경을 한 흐름으로.</p>
+      </div>
+      <div class="footer-col">
+        <h4>솔루션</h4>
+        <ul>
+          <li><a href="#solutions">경량 AI-PDM 구축</a></li>
+          <li><a href="#solutions">기존 PDM 무교체 AI 애드온</a></li>
+          <li><a href="#solutions">3대 CAD · 도면 자동화 연계</a></li>
+          <li><a href="#solutions">제조IT 표준화 · AI 전환 컨설팅</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="#features">핵심기능</a></li>
+          <li><a href="#process">구축방식</a></li>
+          <li><a href="#effects">도입효과</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#contact">도입문의</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>법적 고지</h4>
+        <ul>
+          <li><a href="#" class="link-policy" data-policy="privacy"><strong>개인정보처리방침</strong></a></li>
+          <li><a href="#" data-policy="terms">이용약관</a></li>
+          <li><a href="#" data-policy="email">이메일무단수집거부</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>상호 모두에이전트 · 대표자 [대표자명] · 사업자등록번호 [사업자등록번호] · 주소 [사업장 주소] · 대표번호 [대표번호] · 이메일 [문의 이메일]</p>
+      <p>© 2026 모두에이전트. All rights reserved. FlowPDM은 모두에이전트의 제품명입니다.</p>
+      <p class="footer-ver">Ver 2026.12.25 · 프로토타입 (운영 반영 전 예시 페이지)</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 상담 접수 안내 모달 ============ -->
+<dialog class="modal" id="contactDoneDialog" aria-labelledby="successTitle">
+  <div class="modal-head">
+    <h3 id="successTitle">상담 신청이 접수되었습니다</h3>
+    <button type="button" class="modal-close" data-close-dialog aria-label="닫기">×</button>
+  </div>
+  <div class="modal-body">
+    <p id="contactDoneSummary" class="success-summary"></p>
+    <p class="modal-note">이 페이지는 프로토타입입니다. 실제 운영 서버에 연결되기 전까지 입력하신 내용은 전송되지 않았습니다. 운영 반영 시 접수 담당자에게 전달되도록 연결됩니다.</p>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn btn-primary" data-close-dialog>확인</button>
+  </div>
+</dialog>
+
+<!-- ============ 법적 고지 모달 ============ -->
+<dialog class="modal modal-wide" id="policyDialog" aria-labelledby="policyTitle">
+  <div class="modal-head">
+    <h3 id="policyTitle">개인정보처리방침</h3>
+    <button type="button" class="modal-close" data-close-dialog aria-label="닫기">×</button>
+  </div>
+  <div class="modal-body" id="policyBody"></div>
+  <div class="modal-foot">
+    <button type="button" class="btn btn-outline" data-close-dialog>닫기</button>
+  </div>
+</dialog>
+
+<script src="./app.js"></script>
+</body>
+</html>
