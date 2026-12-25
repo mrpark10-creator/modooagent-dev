@@ -559,7 +559,7 @@ select:focus-visible, textarea:focus-visible {
 
 /* 04 WHY FLOWPDM — 4가지 이유 + 하단 요소를 PC 한 화면(832px) 안에 컴팩트하게 */
 @media (min-width: 761px) {
-  #effects { padding-top: 20px; padding-bottom: 20px; }
+  #effects { padding-bottom: 16px; }
   #effects .section-head { margin-bottom: 14px; }
   #effects .section-head .eyebrow { margin-bottom: 12px; }
   #effects .section-lead { margin-top: 10px; }
