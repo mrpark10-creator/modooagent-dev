@@ -323,24 +323,25 @@
         submitBtn.textContent = submitConfig.sending_label || '전송 중…';
       }
 
-      var payload = {
-        access_key: submitConfig.access_key,
-        subject: (submitConfig.subject_prefix || '[상담 신청]') + (company ? ' — ' + company : ''),
-        from_name: submitConfig.from_name || '홈페이지',
-        '회사명': company,
-        '담당자': name,
-        '연락처': phoneRaw,
-        '관심 유형': typeLabel + ' (' + interest + ')',
-        '문의 내용': env || '(없음)',
-        '페이지': window.location.href,
-        botcheck: false
-      };
-      if (email) payload.email = email;
+      // FormData(multipart/form-data)로 전송 — "단순 요청"이라 CORS 사전요청(preflight)이 없고,
+      // Content-Type 헤더를 직접 지정하지 않는다(브라우저가 boundary 포함해 설정).
+      var payload = new FormData();
+      payload.append('access_key', submitConfig.access_key);
+      payload.append('subject', (submitConfig.subject_prefix || '[상담 신청]') + (company ? ' — ' + company : ''));
+      payload.append('from_name', submitConfig.from_name || '홈페이지');
+      payload.append('회사명', company);
+      payload.append('담당자', name);
+      payload.append('연락처', phoneRaw);
+      payload.append('관심 유형', typeLabel + ' (' + interest + ')');
+      payload.append('문의 내용', env || '(없음)');
+      payload.append('페이지', window.location.href);
+      payload.append('botcheck', '');
+      if (email) payload.append('email', email);
 
       window.fetch(submitConfig.endpoint || 'https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
+        headers: { 'Accept': 'application/json' },
+        body: payload
       }).then(function (res) {
         return res.json().catch(function () { return null; }).then(function (data) {
           return { ok: res.ok, data: data };
