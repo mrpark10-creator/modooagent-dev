@@ -1,6 +1,8 @@
 /* =========================================================
-   FlowPDM 랜딩 프로토타입 — 인터랙션
+   b2b_landing_v1 — 인터랙션 (FlowPDM 검증본 app.js 기준)
    외부 라이브러리 없이 바닐라 JS만 사용
+   · content.json 문구(진단 추천·법적 고지)는 build.py가 심는
+     window.LANDING_DATA 로 덮어쓴다. 값이 없으면 아래 기본값 사용.
    ========================================================= */
 (function () {
   'use strict';
@@ -121,7 +123,8 @@
   });
 
   /* ---------- 6. 도입 유형 간단 진단 ---------- */
-  var typeMap = {
+  var landingData = (typeof window !== 'undefined' && window.LANDING_DATA) || {};
+  var typeMapDefault = {
     'light-pdm': {
       title: '추천: 경량 AI-PDM 1주일 구축',
       desc: '공유폴더·엑셀로 관리하고 있다면, 표준 옵션 약 80%를 조립하는 방식으로 도면·BOM·ECN 결재·배포를 5영업일 안에 구축하는 길이 가장 빠릅니다. 1시간 진단에서 사고 위험과 예상 손실액부터 확인합니다.'
@@ -139,6 +142,16 @@
       desc: '도면·BOM·ECN 표준 절차와 AI 전환 로드맵을 1주일 구축 방법론으로 정리합니다. 고객 시스템 환경 체크리스트로 범위를 정합니다.'
     }
   };
+  var typeMap = typeMapDefault;
+  if (landingData.diagnosis && landingData.diagnosis.length) {
+    var builtTypeMap = {};
+    landingData.diagnosis.forEach(function (d) {
+      if (d && d.value) builtTypeMap[d.value] = { title: d.title || '', desc: d.desc || '' };
+    });
+    typeMap = builtTypeMap;
+  }
+  var diagnosisAppliedNote = landingData.diagnosisAppliedNote ||
+    '관심 유형에 반영되었습니다. 언제든 다시 선택할 수 있습니다.';
   var typeButtons = $$('.type-btn');
   var typeResult = $('#typeResult');
   var interestSelect = $('#interest');
@@ -150,7 +163,7 @@
       if (!info || !typeResult) return;
       typeButtons.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
       typeResult.innerHTML = '<strong>' + info.title + '</strong>' + info.desc +
-        '<br><span class="type-applied">관심 유형에 반영되었습니다. 언제든 다시 선택할 수 있습니다.</span>';
+        '<br><span class="type-applied">' + diagnosisAppliedNote + '</span>';
       typeResult.hidden = false;
       if (interestSelect) {
         interestSelect.value = key;
@@ -161,10 +174,25 @@
     });
   });
 
-  /* ---------- 7. 문의 폼 검증 ---------- */
+  /* ---------- 7. 문의 폼 검증 · 전송(Web3Forms) ---------- */
   var form = $('#contactForm');
   var contactDoneDialog = $('#contactDoneDialog');
   var contactDoneSummary = $('#contactDoneSummary');
+  var formStatus = $('#formStatus');
+  var submitConfig = (landingData && landingData.submitConfig) || null;
+
+  function showFormStatus(tone, message) {
+    if (!formStatus) return;
+    formStatus.textContent = message;
+    formStatus.className = 'form-status ' + (tone === 'ok' ? 'is-ok' : 'is-error');
+    formStatus.hidden = false;
+  }
+  function hideFormStatus() {
+    if (!formStatus) return;
+    formStatus.hidden = true;
+    formStatus.textContent = '';
+    formStatus.className = 'form-status';
+  }
 
   function setError(input, errorEl, message) {
     if (input) {
@@ -191,6 +219,8 @@
   }
 
   if (form) {
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var submitLabel = submitBtn ? submitBtn.textContent.trim() : '';
     var fields = {
       company: { el: $('#company'), err: $('#err-company') },
       name: { el: $('#name'), err: $('#err-name') },
@@ -260,20 +290,83 @@
         return;
       }
 
-      // 접수 요약 (프로토타입: 실제 전송 없음)
       var typeLabel = fields.interest.el.options[fields.interest.el.selectedIndex].textContent;
-      if (contactDoneSummary) {
-        contactDoneSummary.innerHTML =
-          '<strong>' + escapeHtml(company) + '</strong> · ' + escapeHtml(name) + ' (' + escapeHtml(phoneRaw) + ')' +
-          (email ? ' · ' + escapeHtml(email) : '') + '<br>' +
-          '관심 유형: ' + escapeHtml(typeLabel) +
-          (env ? '<br>현재 환경: ' + escapeHtml(env) : '');
+
+      function openDone() {
+        if (contactDoneSummary) {
+          contactDoneSummary.innerHTML =
+            '<strong>' + escapeHtml(company) + '</strong> · ' + escapeHtml(name) + ' (' + escapeHtml(phoneRaw) + ')' +
+            (email ? ' · ' + escapeHtml(email) : '') + '<br>' +
+            '관심 유형: ' + escapeHtml(typeLabel) +
+            (env ? '<br>현재 환경: ' + escapeHtml(env) : '');
+        }
+        if (contactDoneDialog && typeof contactDoneDialog.showModal === 'function') {
+          if (!contactDoneDialog.open) contactDoneDialog.showModal();
+        } else if (contactDoneDialog) {
+          contactDoneDialog.setAttribute('open', 'open');
+        }
       }
-      if (contactDoneDialog && typeof contactDoneDialog.showModal === 'function') {
-        contactDoneDialog.showModal();
-      } else if (contactDoneDialog) {
-        contactDoneDialog.setAttribute('open', 'open');
+
+      // Web3Forms 전송 설정이 없으면 프로토타입 동작(안내 모달만)
+      if (!submitConfig || !submitConfig.access_key || typeof window.fetch !== 'function') {
+        hideFormStatus();
+        openDone();
+        return;
       }
+
+      // 중복 제출 방지 (전송 중에는 버튼 비활성화)
+      if (form.dataset.submitting === '1') return;
+      form.dataset.submitting = '1';
+      hideFormStatus();
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = submitConfig.sending_label || '전송 중…';
+      }
+
+      var payload = {
+        access_key: submitConfig.access_key,
+        subject: (submitConfig.subject_prefix || '[상담 신청]') + (company ? ' — ' + company : ''),
+        from_name: submitConfig.from_name || '홈페이지',
+        '회사명': company,
+        '담당자': name,
+        '연락처': phoneRaw,
+        '관심 유형': typeLabel + ' (' + interest + ')',
+        '문의 내용': env || '(없음)',
+        '페이지': window.location.href,
+        botcheck: false
+      };
+      if (email) payload.email = email;
+
+      window.fetch(submitConfig.endpoint || 'https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      }).then(function (r) {
+        var data = (r && r.data) || {};
+        if (!data.success) throw new Error(data.message || '전송 실패');
+        form.dataset.submitting = '';
+        form.reset();
+        typeButtons.forEach(function (b) { b.classList.remove('is-active'); });
+        if (typeResult) typeResult.hidden = true;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitConfig.success_label || submitLabel;
+        }
+        showFormStatus('ok', submitConfig.success_message || '상담 신청이 정상 접수되었습니다. 영업일 기준 1일 이내에 회신드립니다.');
+        openDone();
+      }).catch(function (err) {
+        form.dataset.submitting = '';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+        var detail = (err && err.message && err.message !== '전송 실패') ? ' (' + err.message + ')' : '';
+        showFormStatus('error', (submitConfig.error_message || '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.') + detail);
+      });
     });
   }
 
@@ -281,7 +374,7 @@
   var policyDialog = $('#policyDialog');
   var policyTitle = $('#policyTitle');
   var policyBody = $('#policyBody');
-  var policyContent = {
+  var policyDefault = {
     privacy: {
       title: '개인정보처리방침',
       html: '<p>이 문서는 운영 반영 전 자리표시자입니다. 실제 개인정보처리방침 전문은 사업자 정보 확정 후 게시해 주세요.</p>' +
@@ -306,6 +399,9 @@
         '<p>게시일: [게시일 — 운영 반영 전 확정]</p>'
     }
   };
+  var policyContent = (landingData.policy && Object.keys(landingData.policy).length)
+    ? landingData.policy
+    : policyDefault;
 
   $$('[data-policy]').forEach(function (link) {
     link.addEventListener('click', function (e) {

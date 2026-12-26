@@ -1,6 +1,8 @@
 /* =========================================================
-   FlowPDM — 한영DS 벤치마킹 홈페이지 프로토타입
+   b2b_landing_v1 — 재사용 B2B 랜딩 템플릿 테마 (v1.0)
+   기준: company/flowpdm_site_hyds_benchmark/ 최종 검증본 (2026-12-26)
    디자인 토큰: 딥 네이비 / 슬레이트 / 쿨 그레이 / 스틸 블루
+   ※ 문구 수정은 content.json에서만. 이 파일은 고정 규격(디자인 토큰)이다.
    ========================================================= */
 
 :root {
@@ -740,6 +742,9 @@ select:focus-visible, textarea:focus-visible {
 }
 .field .is-invalid { border-color: #DC2626; background: #FEF2F2; }
 .field-error { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: #B91C1C; }
+.form-status { margin-top: 10px; padding: 9px 12px; border-radius: var(--radius-sm); border: 1px solid transparent; font-size: 13px; font-weight: 600; line-height: 1.55; }
+.form-status.is-error { background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C; }
+.form-status.is-ok { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
 
 .consent { margin: 4px 0 18px; padding: 14px; background: var(--bg-tint); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .consent.is-invalid { border-color: #DC2626; background: #FEF2F2; }
