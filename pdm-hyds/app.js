@@ -329,12 +329,14 @@
       payload.append('access_key', submitConfig.access_key);
       payload.append('subject', (submitConfig.subject_prefix || '[상담 신청]') + (company ? ' — ' + company : ''));
       payload.append('from_name', submitConfig.from_name || '홈페이지');
-      payload.append('회사명', company);
-      payload.append('담당자', name);
-      payload.append('연락처', phoneRaw);
-      payload.append('관심 유형', typeLabel + ' (' + interest + ')');
-      payload.append('문의 내용', env || '(없음)');
-      payload.append('페이지', window.location.href);
+      // 필드명은 영문으로 둔다 — multipart 헤더의 한글 필드명은 Web3Forms가 Latin-1로
+      // 읽어 메일에서 글자가 깨진다(값은 UTF-8이라 정상).
+      payload.append('company', company);
+      payload.append('name', name);
+      payload.append('phone', phoneRaw);
+      payload.append('interest', typeLabel + ' (' + interest + ')');
+      payload.append('message', env || '(없음)');
+      payload.append('page', window.location.href);
       payload.append('botcheck', '');
       if (email) payload.append('email', email);
 
