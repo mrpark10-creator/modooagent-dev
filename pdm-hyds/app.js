@@ -134,7 +134,7 @@
       desc: '기존 PDM과 쌓인 이력을 그대로 살립니다. 읽기 전용(Read-Only) 색인으로 자연어 검색·표제란 자동 입력·유사 도면 매칭을 얹습니다. 기존 PDM 중단 0일, 3주 일정입니다.'
     },
     'cad-auto': {
-      title: '추천: 3대 CAD · 도면 자동화 연계',
+      title: '추천: CAD Solution · 도면 자동화 연계',
       desc: 'AutoCAD·Inventor·SOLIDWORKS 연계와 벡터 PDF → 2D CAD 변환, 스캔 PDF → BOM·견적 초안이 먼저 필요한 경우입니다. 연계 범위는 환경 진단 후 확정합니다.'
     },
     'consulting': {
