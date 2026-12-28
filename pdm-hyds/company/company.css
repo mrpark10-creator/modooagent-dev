@@ -25,30 +25,31 @@
 .co-banner-sec { background: #fff; padding: 6px 0 0; }
 .co-banner {
   position: relative; overflow: hidden; isolation: isolate;
-  display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
-  gap: 32px; align-items: center;
-  padding: 52px 44px 48px;
-  min-height: 396px;
+  display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  gap: 36px; align-items: center;
+  padding: 64px 48px 60px;
+  min-height: clamp(420px, 38vw, 540px);
   border-radius: 10px;
   border: 1px solid rgba(56, 189, 248, .26);
   background: linear-gradient(120deg, #040b18 0%, #07182f 46%, #0a1d3a 100%);
   color: #fff;
   box-shadow: 0 24px 50px -26px rgba(4, 16, 40, .6);
 }
-/* SF 홀로그램 배경 아트 (텍스트 없음) — 우측 배치 + 좌측 페이드 마스크 */
+/* SF 홀로그램 배경 아트 (텍스트 없음) — 우측 배치 + 좌측 페이드 마스크
+   높이 540px 기준 72% 폭(829px) → 박스 비율 1.53 < 이미지 1.78 → 위아래 잘림 0, 기어·플랫폼 전체 노출 */
 .co-banner-bg {
   position: absolute; top: 0; right: 0; z-index: 0;
   height: 100%; width: 72%;
-  object-fit: cover; object-position: 50% 42%;
+  object-fit: cover; object-position: 50% 50%;
   pointer-events: none; user-select: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .7) 18%, #000 38%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .7) 18%, #000 38%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .7) 16%, #000 36%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .7) 16%, #000 36%);
 }
 /* 좌측 텍스트 가독성용 스크림 + 미세 도트 */
 .co-banner::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(4, 11, 24, .96) 0%, rgba(4, 11, 24, .82) 32%, rgba(4, 11, 24, .28) 56%, transparent 74%),
+    linear-gradient(90deg, rgba(4, 11, 24, .97) 0%, rgba(4, 11, 24, .86) 30%, rgba(4, 11, 24, .3) 54%, transparent 72%),
     radial-gradient(rgba(125, 211, 252, .16) 1px, transparent 1.5px);
   background-size: auto, 22px 22px;
   -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 70%);
@@ -58,7 +59,7 @@
 
 .co-banner-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .co-banner-bar {
-  display: block; width: 46px; height: 3px; border-radius: 2px; margin-bottom: 20px;
+  display: block; width: 46px; height: 3px; border-radius: 2px; margin-bottom: 22px;
   background: linear-gradient(90deg, #38BDF8, #60A5FA, #38BDF8);
   box-shadow: 0 0 14px rgba(56, 189, 248, .85);
 }
@@ -68,28 +69,32 @@
   text-shadow: 0 2px 18px rgba(2, 10, 28, .6);
 }
 .co-banner-sub {
-  margin-top: 16px; max-width: 430px;
-  font-size: 16.5px; line-height: 1.7; color: #C9D9EF;
+  margin-top: 18px; max-width: 440px;
+  font-size: 17px; line-height: 1.7; color: #C9D9EF;
 }
 
-/* 배너 그래픽: CAD ↔ PDM ↔ AI ↔ ERP 글래스모피즘 글로우 노드 */
-.co-banner-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* 배너 그래픽: CAD ↔ PDM ↔ AI ↔ ERP 글래스모피즘 글로우 노드
+   위쪽에 3D 기어가 온전히 드러나고, 노드는 아래 에너지 플랫폼 위에 놓이도록 하단 정렬 */
+.co-banner-visual {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  align-self: stretch; padding-bottom: 8px;
+}
 .co-diagram {
   position: relative; z-index: 2;
   width: 100%; display: flex; align-items: stretch; justify-content: center;
 }
 .co-diagram-glow {
-  position: absolute; z-index: 1; inset: -34px -20px;
+  position: absolute; z-index: 1; inset: -30px -20px -18px;
   border-radius: 20px; pointer-events: none;
-  background: radial-gradient(62% 72% at 50% 50%, rgba(4, 14, 34, .86) 0%, rgba(4, 14, 34, .58) 52%, rgba(4, 14, 34, 0) 82%);
+  background: radial-gradient(62% 78% at 50% 55%, rgba(4, 14, 34, .84) 0%, rgba(4, 14, 34, .52) 54%, rgba(4, 14, 34, 0) 84%);
 }
 .co-node {
-  flex: 1 1 0; min-width: 0; max-width: 124px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  flex: 1 1 0; min-width: 0; max-width: 128px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   padding: 14px 6px 12px;
   border: 1px solid rgba(125, 211, 252, .78);
   border-radius: 10px;
-  background: linear-gradient(180deg, rgba(14, 48, 92, .72), rgba(6, 24, 54, .72));
+  background: linear-gradient(180deg, rgba(14, 48, 92, .74), rgba(6, 24, 54, .74));
   -webkit-backdrop-filter: blur(7px) saturate(140%);
   backdrop-filter: blur(7px) saturate(140%);
   box-shadow:
@@ -98,7 +103,7 @@
     0 12px 26px rgba(2, 12, 36, .5),
     inset 0 1px 0 rgba(255, 255, 255, .28);
 }
-.co-node svg { width: 24px; height: 24px; display: block; color: #A5E6FF; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .9)); }
+.co-node svg { width: 26px; height: 26px; display: block; color: #A5E6FF; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .9)); }
 .co-node-label {
   font-size: 18px; font-weight: 800; letter-spacing: .03em;
   line-height: 1.2; color: #fff; text-shadow: 0 0 12px rgba(56, 189, 248, .7);
@@ -113,63 +118,100 @@
 }
 .co-link svg { width: 26px; height: 13px; display: block; }
 
-/* ---------- 2단 소개 블록 ---------- */
-.co-sec { padding: 60px 0; }
-.co-split {
-  display: grid; grid-template-columns: 300px minmax(0, 1fr);
-  gap: 36px 56px; align-items: start;
+/* ---------- 회사 소개 — 페이지 중심 하이라이트 밴드 ---------- */
+.co-intro {
+  position: relative;
+  margin-top: 40px;
+  padding: 92px 0 96px;
+  background: linear-gradient(180deg, #EDF3FB 0%, #F6F9FD 100%);
+  border-top: 1px solid #D7E4F4;
+  border-bottom: 1px solid #DDE8F5;
 }
-.co-split-title h2 {
-  font-size: clamp(30px, 2.9vw, 40px);
-  line-height: 1.2; letter-spacing: -.03em; font-weight: 800;
+.co-intro::before {
+  content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, #38BDF8 34%, rgba(56, 189, 248, 0) 76%);
+}
+.co-intro-grid {
+  display: grid; grid-template-columns: 330px minmax(0, 1fr);
+  gap: 40px 72px; align-items: start;
+}
+.co-intro-title h2 {
+  font-size: clamp(34px, 3.3vw, 46px);
+  line-height: 1.18; letter-spacing: -.035em; font-weight: 800;
   color: var(--navy);
 }
-.co-split-sub { margin-top: 10px; font-size: 17px; font-weight: 700; line-height: 1.6; color: var(--slate); }
-.co-intro .co-split-body p { font-size: 18px; line-height: 1.85; color: var(--slate); }
-.co-intro .co-split-body strong { color: var(--navy); font-weight: 700; }
+.co-intro-sub {
+  margin-top: 16px; padding-left: 14px;
+  border-left: 3px solid #38BDF8;
+  font-size: 18px; font-weight: 700; line-height: 1.55; color: var(--accent);
+}
+.co-intro-body > p {
+  font-size: 20px; line-height: 1.85; letter-spacing: -.01em; color: var(--slate);
+}
+.co-intro-body > p strong { color: var(--navy); font-weight: 700; }
 
-/* ---------- 대표 사업 2×2 ---------- */
-.co-biz { padding-top: 14px; padding-bottom: 78px; }
-.co-biz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
-.co-biz-card {
-  padding: 22px 22px 22px;
-  background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent);
-  border-radius: 6px;
+/* 4대 핵심 분야 키워드 스트립 (카드 박스 아님 — 구분선만 있는 4열 라인) */
+.co-intro-areas {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 38px 0 0; padding: 0; list-style: none;
+  border-top: 2px solid var(--navy); border-bottom: 1px solid #C3D2E4;
 }
-.co-biz-num { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
-.co-biz-card h3 {
-  margin-top: 6px;
-  font-size: 21px; line-height: 1.35; font-weight: 800; letter-spacing: -.01em;
+.co-intro-areas li {
+  position: relative; padding: 18px 16px 18px 18px;
+  font-size: 18px; font-weight: 800; line-height: 1.4; letter-spacing: -.015em;
+  word-break: keep-all;
   color: var(--navy);
 }
-.co-biz-card p { margin-top: 8px; font-size: 17px; line-height: 1.75; color: var(--slate); }
+.co-intro-areas li + li { border-left: 1px solid #C3D2E4; }
+.co-intro-areas li:first-child { padding-left: 0; }
+.co-intro-areas .co-nowrap { white-space: nowrap; }
+.co-intro-areas li::before {
+  content: ""; display: block; width: 22px; height: 3px; border-radius: 2px; margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--accent), #38BDF8);
+}
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1080px) {
-  .co-banner { grid-template-columns: 1fr; gap: 26px; padding: 34px 28px 30px; min-height: 0; }
+  .co-banner { grid-template-columns: 1fr; gap: 28px; padding: 40px 28px 36px; min-height: 0; }
   .co-banner-bg { width: 100%; height: 100%; opacity: .5; object-position: 72% 40%; }
   .co-banner::before {
     background: linear-gradient(180deg, rgba(4, 11, 24, .82) 0%, rgba(4, 11, 24, .5) 55%, rgba(4, 11, 24, .78) 100%);
     -webkit-mask-image: none; mask-image: none;
   }
+  .co-banner-visual { align-self: auto; justify-content: center; padding-bottom: 0; padding-top: 6px; }
   .co-banner-sub { max-width: 560px; }
-  .co-split { grid-template-columns: 240px minmax(0, 1fr); gap: 30px 36px; }
+  .co-intro { padding: 76px 0 80px; }
+  .co-intro-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 32px 44px; }
+  .co-intro-body > p { font-size: 19px; }
+  .co-intro-areas li { font-size: 17px; padding: 16px 12px 16px 14px; }
 }
 
 @media (max-width: 900px) {
-  .co-split { grid-template-columns: 1fr; gap: 18px; }
+  .co-intro-grid { grid-template-columns: 1fr; gap: 22px; }
+  .co-intro-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .co-intro-areas li { padding: 16px 12px 16px 14px; }
+  .co-intro-areas li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .co-intro-areas li:nth-child(n+3) { border-top: 1px solid #C3D2E4; }
 }
 
 @media (max-width: 760px) {
   .co-hero { padding: 28px 0 14px; }
-  .co-banner { padding: 26px 18px 22px; gap: 20px; border-radius: 6px; }
+  .co-banner { padding: 34px 18px 30px; gap: 26px; border-radius: 6px; }
   .co-banner-sub { font-size: 16px; }
-  .co-banner-bar { margin-bottom: 14px; }
-  .co-sec { padding: 42px 0; }
-  .co-biz { padding-top: 8px; padding-bottom: 56px; }
-  .co-biz-grid { grid-template-columns: 1fr; gap: 14px; }
-  .co-intro .co-split-body p { font-size: 17px; line-height: 1.85; }
-  .co-biz-card p { font-size: 16.5px; }
+  .co-banner-bar { margin-bottom: 16px; }
+  .co-banner-visual { padding-top: 10px; padding-bottom: 4px; }
+  .co-intro { margin-top: 28px; padding: 56px 0 60px; }
+  .co-intro-title h2 { font-size: 32px; }
+  .co-intro-sub { margin-top: 12px; font-size: 17px; }
+  .co-intro-body > p { font-size: 17.5px; line-height: 1.85; }
+  .co-intro-areas { grid-template-columns: 1fr; margin-top: 28px; }
+  .co-intro-areas li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 0; font-size: 17px;
+    border-left: 0; border-top: 1px solid #C3D2E4;
+  }
+  .co-intro-areas li:first-child { border-top: 0; }
+  .co-intro-areas li::before { margin-bottom: 0; flex: 0 0 18px; width: 18px; }
 }
 
 @media (max-width: 560px) {
@@ -177,20 +219,17 @@
   .co-hero h1 { font-size: 30px; line-height: 1.24; }
   .co-banner-title { font-size: 26px; }
   .co-node { padding: 9px 3px 8px; gap: 2px; }
-  .co-node svg { width: 20px; height: 20px; }
+  .co-node svg { width: 21px; height: 21px; }
   .co-node-label { font-size: 16px; letter-spacing: .01em; }
   .co-node-sub { display: none; }
   .co-link { flex-basis: 14px; }
   .co-link svg { width: 14px; height: 12px; }
   .co-diagram-glow { inset: -16px -8px; }
-  .co-biz-card { padding: 20px 18px 20px; }
-  .co-biz-card h3 { font-size: 20px; }
 }
 
-/* 낮은 노트북(1366×768 등) — 첫 화면에 타이틀+배너가 잘림 없이 들어오도록 */
+/* 낮은 노트북(1366×768 등) — 첫 화면에 타이틀+배너가 잘림 없이 들어오되 배너 높이는 여유 있게 유지 */
 @media (min-width: 901px) and (max-height: 820px) {
-  .co-hero { padding-top: 26px; padding-bottom: 12px; }
-  .co-banner { padding: 30px 36px 28px; min-height: 332px; }
-  .co-banner-title { font-size: 32px; }
+  .co-hero { padding-top: 24px; padding-bottom: 12px; }
+  .co-banner { padding: 44px 40px 40px; }
   .co-hero h1 { font-size: 44px; }
 }
