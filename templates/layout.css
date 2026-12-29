@@ -671,8 +671,14 @@ tr:last-child td {
 }
 .nav::-webkit-scrollbar { display: none; }
 .nav a {
-  padding: 7px 10px;
+  padding: 6px 6px;
   font-size: 0.875rem;
+}
+@media (max-width: 760px) {
+  .nav a {
+    padding: 8px 12px;
+    font-size: 1rem;
+  }
 }
 
 /* ── 공통: S코드 배지 · 카드 상단 · 토스트 · 태그 ── */

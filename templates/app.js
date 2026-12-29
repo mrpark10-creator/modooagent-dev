@@ -168,6 +168,48 @@ document.addEventListener('DOMContentLoaded', () => {
       body.insertBefore(card, body.querySelector('.kb-card') || null);
     };
 
+    const mkBtn = (label, action, cls) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = `btn btn-sm ${cls}`;
+      b.dataset.action = action;
+      b.textContent = label;
+      return b;
+    };
+    const getActions = (card) => {
+      let actions = card.querySelector('.kb-actions');
+      if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'kb-actions';
+        card.appendChild(actions);
+      }
+      return actions;
+    };
+    const setCardStage = (card, stage) => {
+      if (stage === 'approval') {
+        const actions = getActions(card);
+        if (!card.querySelector('input[data-reason]')) {
+          const input = document.createElement('input');
+          input.className = 'kb-reason';
+          input.type = 'text';
+          input.setAttribute('data-reason', '');
+          input.placeholder = '반려 사유 (선택 입력)';
+          input.setAttribute('aria-label', '반려 사유');
+          actions.before(input);
+        }
+        actions.replaceChildren(mkBtn('승인', 'approve', 'btn-primary'), mkBtn('반려', 'reject', 'btn-ghost'));
+      } else if (stage === 'progress') {
+        card.querySelector('input[data-reason]')?.remove();
+        getActions(card).replaceChildren(mkBtn('승인 요청 →', 'next', 'btn-ghost'));
+      } else if (stage === 'received') {
+        card.querySelector('input[data-reason]')?.remove();
+        getActions(card).replaceChildren(mkBtn('진행으로 →', 'next', 'btn-ghost'));
+      } else if (stage === 'done') {
+        card.querySelector('.kb-actions')?.remove();
+        card.querySelector('input[data-reason]')?.remove();
+      }
+    };
+
     kanban.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
@@ -183,6 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (idx < 0 || idx >= order.length - 1) return;
         const next = order[idx + 1];
         placeCard(card, next);
+        setCardStage(card, next);
         if (status) {
           const label = { progress: ['진행 중', 'info'], approval: ['승인 대기', 'mid'], done: ['완료', 'done'] }[next];
           if (label) {
@@ -195,6 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (action === 'approve') {
         card.querySelector('[data-reject-note]')?.remove();
         placeCard(card, 'done');
+        setCardStage(card, 'done');
         if (status) {
           status.textContent = '승인 완료';
           status.className = 'tag done';
@@ -211,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
         note.textContent = `반려 사유: ${reason}`;
         card.appendChild(note);
         placeCard(card, 'progress');
+        setCardStage(card, 'progress');
         if (status) {
           status.textContent = '반려 · 보완';
           status.className = 'tag mid';
@@ -374,11 +419,6 @@ document.addEventListener('DOMContentLoaded', () => {
     places.forEach((p) => p.addEventListener('click', () => select(p.dataset.place)));
     markers.forEach((m) => m.addEventListener('click', () => {
       select(m.dataset.marker);
-      const p = places.find((el) => el.dataset.place === m.dataset.marker);
-      if (p && p.classList.contains('hidden')) {
-        p.classList.remove('hidden');
-      }
-      if (select) select(m.dataset.marker);
     }));
 
     popup?.querySelector('[data-popup-close]')?.addEventListener('click', () => popup.classList.remove('show'));
