@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 7 · 견적 · 비교견적 빌더 (S05)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav aria-label="타입 메뉴">
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">1 랜딩</a>
+        <a href="type2-sidebar.html">2 문서</a>
+        <a href="type3-canvas.html">3 캔버스</a>
+        <a href="type4-list.html">4 목록</a>
+        <a href="type5-detail.html">5 상세</a>
+        <a href="type6-form.html">6 폼</a>
+        <a href="type7-compare-rfq.html">7 견적</a>
+        <a href="type8-kanban.html">8 칸반</a>
+        <a href="type9-calendar.html">9 캘린더</a>
+        <a href="type10-map-list.html">10 지도</a>
+        <a href="type11-chat-ticket.html">11 AI채팅</a>
+        <a href="type12-pricing-billing.html">12 요금</a>
+        <a href="type13-auth-rbac.html">13 권한</a>
+        <a href="type14-gallery-report.html">14 증빙</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sub-banner" data-zone="1">
+    <div class="container">
+      <span class="zone-tag">#1 요청 요약 · 진행 단계</span>
+      <h1>견적 비교 · 비교견적 빌더</h1>
+      <p>의뢰 조건을 확인하고 복수 업체의 견적을 한 표에서 비교해 하나를 선택합니다. 선택한 업체의 열이 강조되고 하단 계약 바가 활성화됩니다.</p>
+    </div>
+  </section>
+
+  <section class="section" data-zone="2">
+    <div class="container">
+      <span class="zone-tag">#2 요청 조건 요약 (RFQ)</span>
+      <div class="section-head">
+        <h2 class="section-title">요청 조건 요약</h2>
+        <p class="section-desc">요청번호 RFQ-2026-0142 · 접수 2026-12-28 · 견적 마감 2026-12-31</p>
+      </div>
+
+      <ol class="steps" aria-label="견적 진행 단계">
+        <li class="step done"><span class="num">1</span>요청 접수</li>
+        <li class="step done"><span class="num">2</span>견적 수신</li>
+        <li class="step current"><span class="num">3</span>비교 · 선택</li>
+        <li class="step"><span class="num">4</span>계약</li>
+        <li class="step"><span class="num">5</span>완료</li>
+      </ol>
+
+      <div class="rfq-grid" style="margin-bottom:40px;">
+        <div class="rfq-item"><span>품목</span><strong>쇼핑백 · 단상자 인쇄</strong></div>
+        <div class="rfq-item"><span>수량</span><strong>10,000장</strong></div>
+        <div class="rfq-item"><span>납기 희망</span><strong>2027-01-15</strong></div>
+        <div class="rfq-item"><span>예산 상한</span><strong>3,000,000원</strong></div>
+      </div>
+
+      <span class="zone-tag">#3 견적 비교표 · 업체 선택</span>
+      <div class="section-head">
+        <h2 class="section-title">받은 견적 3건 비교</h2>
+        <p class="section-desc">각 업체 열의 <strong>선택</strong> 버튼을 눌러 비교하세요. 같은 버튼을 다시 누르면 선택이 해제됩니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th scope="col">비교 항목</th>
+              <th scope="col" data-vendor="a">
+                <div class="cmp-vendor">
+                  <strong>한빛인쇄</strong>
+                  <span class="muted">평점 4.6 · 거래 128건</span>
+                  <button class="pick-btn" type="button" data-pick="a" data-name="한빛인쇄" data-price="2,950,000원" data-due="7일" aria-pressed="false">선택</button>
+                </div>
+              </th>
+              <th scope="col" data-vendor="b">
+                <div class="cmp-vendor">
+                  <strong>미래패키징</strong>
+                  <span class="muted">평점 4.8 · 거래 214건 · 추천</span>
+                  <button class="pick-btn" type="button" data-pick="b" data-name="미래패키징" data-price="2,850,000원" data-due="5일" aria-pressed="false">선택</button>
+                </div>
+              </th>
+              <th scope="col" data-vendor="c">
+                <div class="cmp-vendor">
+                  <strong>성수프린트</strong>
+                  <span class="muted">평점 4.4 · 거래 76건</span>
+                  <button class="pick-btn" type="button" data-pick="c" data-name="성수프린트" data-price="3,120,000원" data-due="3일" aria-pressed="false">선택</button>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>견적 총액 (VAT 별도)</td>
+              <td data-vendor="a"><strong>2,950,000원</strong></td>
+              <td data-vendor="b"><strong>2,850,000원</strong></td>
+              <td data-vendor="c"><strong>3,120,000원</strong></td>
+            </tr>
+            <tr>
+              <td>납기</td>
+              <td data-vendor="a">7일 (1/6 출고)</td>
+              <td data-vendor="b">5일 (1/4 출고)</td>
+              <td data-vendor="c">3일 (1/2 출고)</td>
+            </tr>
+            <tr>
+              <td>배송비</td>
+              <td data-vendor="a">포함</td>
+              <td data-vendor="b">포함</td>
+              <td data-vendor="c">별도 60,000원</td>
+            </tr>
+            <tr>
+              <td>결제 조건</td>
+              <td data-vendor="a">계약금 30% · 잔금 70%</td>
+              <td data-vendor="b">납품 후 15일</td>
+              <td data-vendor="c">선결제</td>
+            </tr>
+            <tr>
+              <td>후가공 포함</td>
+              <td data-vendor="a">무광 코팅 · 손잡이 끈</td>
+              <td data-vendor="b">무광 코팅 · 손잡이 끈 · 로고 박</td>
+              <td data-vendor="c">무광 코팅</td>
+            </tr>
+            <tr>
+              <td>비고</td>
+              <td data-vendor="a">샘플 1회 무료</td>
+              <td data-vendor="b">재주문 시 5% 할인</td>
+              <td data-vendor="c">긴급 납기 대응</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="select-bar" role="status">
+        <div>
+          <strong data-select-text>선택한 견적: 없음</strong>
+          <p class="muted" data-select-sub>표의 「선택」 버튼을 누르면 여기에 선택 결과가 표시됩니다.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-contract-btn disabled>계약 진행</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 7 · 견적 · 비교견적 빌더 (S05) · 선택 토글 JS 포함</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

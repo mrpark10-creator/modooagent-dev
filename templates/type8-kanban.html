@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 8 · 칸반 · 상태 파이프라인 · 결재 (S06)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav aria-label="타입 메뉴">
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">1 랜딩</a>
+        <a href="type2-sidebar.html">2 문서</a>
+        <a href="type3-canvas.html">3 캔버스</a>
+        <a href="type4-list.html">4 목록</a>
+        <a href="type5-detail.html">5 상세</a>
+        <a href="type6-form.html">6 폼</a>
+        <a href="type7-compare-rfq.html">7 견적</a>
+        <a href="type8-kanban.html">8 칸반</a>
+        <a href="type9-calendar.html">9 캘린더</a>
+        <a href="type10-map-list.html">10 지도</a>
+        <a href="type11-chat-ticket.html">11 AI채팅</a>
+        <a href="type12-pricing-billing.html">12 요금</a>
+        <a href="type13-auth-rbac.html">13 권한</a>
+        <a href="type14-gallery-report.html">14 증빙</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sub-banner" data-zone="1">
+    <div class="container">
+      <span class="zone-tag">#1 안내 헤더</span>
+      <h1>칸반 · 상태 파이프라인 · 결재</h1>
+      <p>접수 → 진행 → 승인 대기 → 완료 4열 보드입니다. 카드의 버튼으로 단계를 옮기고, 승인 대기 카드는 사유를 적어 승인하거나 반려합니다.</p>
+    </div>
+  </section>
+
+  <section class="section" data-zone="2">
+    <div class="container">
+      <span class="zone-tag">#2 4열 칸반 보드 · 단계 이동 · 승인/반려</span>
+      <div class="section-head">
+        <h2 class="section-title">업무 보드 (접수 · 진행 · 승인 대기 · 완료)</h2>
+        <p class="section-desc">「진행으로 →」를 누르면 카드가 오른쪽 단계로 이동합니다. 승인 대기 카드의 <strong>반려</strong>는 입력한 사유를 카드에 남기고 진행 단계로 되돌립니다.</p>
+      </div>
+
+      <div class="kanban" data-kanban>
+        <section class="kb-col" data-stage="received" data-label="접수" aria-label="접수 단계">
+          <div class="kb-col-head"><span>접수</span><span class="count" data-count>0</span></div>
+          <div class="kb-cards" data-cards>
+            <article class="kb-card" data-title="신규 거래처 견적 요청 접수">
+              <span class="tag info" data-card-status>신규</span>
+              <h3>신규 거래처 견적 요청 접수</h3>
+              <div class="kb-meta"><span>담당 · 김지원</span><span>마감 12-30</span></div>
+              <div class="kb-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-action="next">진행으로 →</button>
+              </div>
+            </article>
+            <article class="kb-card" data-title="설비 점검 일정 등록 요청">
+              <span class="tag info" data-card-status>신규</span>
+              <h3>설비 점검 일정 등록 요청</h3>
+              <div class="kb-meta"><span>담당 · 박정훈</span><span>마감 12-31</span></div>
+              <div class="kb-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-action="next">진행으로 →</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="kb-col" data-stage="progress" data-label="진행" aria-label="진행 단계">
+          <div class="kb-col-head"><span>진행</span><span class="count" data-count>0</span></div>
+          <div class="kb-cards" data-cards>
+            <article class="kb-card" data-title="쇼핑백 견적서 발행">
+              <span class="tag info" data-card-status>진행 중</span>
+              <h3>쇼핑백 견적서 발행</h3>
+              <div class="kb-meta"><span>담당 · 최민수</span><span>마감 12-30</span></div>
+              <div class="kb-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-action="next">승인 요청 →</button>
+              </div>
+            </article>
+            <article class="kb-card" data-title="콤프레셔 오일 교체 작업 지시">
+              <span class="tag info" data-card-status>진행 중</span>
+              <h3>콤프레셔 오일 교체 작업 지시</h3>
+              <div class="kb-meta"><span>담당 · 박정훈</span><span>마감 12-29</span></div>
+              <div class="kb-actions">
+                <button class="btn btn-ghost btn-sm" type="button" data-action="next">승인 요청 →</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="kb-col" data-stage="approval" data-label="승인 대기" aria-label="승인 대기 단계">
+          <div class="kb-col-head"><span>승인 대기</span><span class="count" data-count>0</span></div>
+          <div class="kb-cards" data-cards>
+            <article class="kb-card" data-title="1월 정기점검 용역 계약">
+              <span class="tag mid" data-card-status>승인 대기</span>
+              <h3>1월 정기점검 용역 계약</h3>
+              <div class="kb-meta"><span>담당 · 김지원</span><span>금액 4,200,000원</span></div>
+              <input class="kb-reason" type="text" data-reason placeholder="반려 사유 (선택 입력)" aria-label="반려 사유" />
+              <div class="kb-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-action="approve">승인</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-action="reject">반려</button>
+              </div>
+            </article>
+            <article class="kb-card" data-title="부품 교체 발주 승인">
+              <span class="tag mid" data-card-status>승인 대기</span>
+              <h3>부품 교체 발주 승인</h3>
+              <div class="kb-meta"><span>담당 · 최민수</span><span>금액 860,000원</span></div>
+              <input class="kb-reason" type="text" data-reason placeholder="반려 사유 (선택 입력)" aria-label="반려 사유" />
+              <div class="kb-actions">
+                <button class="btn btn-primary btn-sm" type="button" data-action="approve">승인</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-action="reject">반려</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="kb-col" data-stage="done" data-label="완료" aria-label="완료 단계">
+          <div class="kb-col-head"><span>완료</span><span class="count" data-count>0</span></div>
+          <div class="kb-cards" data-cards>
+            <article class="kb-card" data-title="12월 4주차 점검 리포트 발송">
+              <span class="tag done" data-card-status>완료</span>
+              <h3>12월 4주차 점검 리포트 발송</h3>
+              <div class="kb-meta"><span>담당 · 박정훈</span><span>12-28 완료</span></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 8 · 칸반 · 상태 파이프라인 · 결재 (S06) · 단계 이동/승인·반려 JS 포함</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

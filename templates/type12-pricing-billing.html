@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 12 · 결제 · 구독 · 정산 · 요금표 (S12)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav aria-label="타입 메뉴">
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">1 랜딩</a>
+        <a href="type2-sidebar.html">2 문서</a>
+        <a href="type3-canvas.html">3 캔버스</a>
+        <a href="type4-list.html">4 목록</a>
+        <a href="type5-detail.html">5 상세</a>
+        <a href="type6-form.html">6 폼</a>
+        <a href="type7-compare-rfq.html">7 견적</a>
+        <a href="type8-kanban.html">8 칸반</a>
+        <a href="type9-calendar.html">9 캘린더</a>
+        <a href="type10-map-list.html">10 지도</a>
+        <a href="type11-chat-ticket.html">11 AI채팅</a>
+        <a href="type12-pricing-billing.html">12 요금</a>
+        <a href="type13-auth-rbac.html">13 권한</a>
+        <a href="type14-gallery-report.html">14 증빙</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sub-banner" data-zone="1">
+    <div class="container">
+      <span class="zone-tag">#1 안내 헤더</span>
+      <h1>결제 · 구독 · 정산 · 요금표</h1>
+      <p>월간/연간 결제 토글과 3단 요금 카드, 월별 정산 내역 표를 한 페이지에 담았습니다. 금액은 모두 데모 값입니다.</p>
+    </div>
+  </section>
+
+  <section class="section" data-zone="2">
+    <div class="container">
+      <span class="zone-tag">#2 결제 주기 토글 · 3단 요금 카드</span>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;">
+        <div>
+          <h2 class="section-title">요금제</h2>
+          <p class="section-desc" data-billing-note>월 결제는 언제든 해지할 수 있습니다. 금액은 데모입니다.</p>
+        </div>
+        <div class="billing-toggle" role="group" aria-label="결제 주기 선택">
+          <button type="button" class="chip active" data-billing-opt="monthly">월간 결제</button>
+          <button type="button" class="chip" data-billing-opt="annual">연간 결제 · 2개월 무료</button>
+          <button type="button" class="switch" role="switch" aria-checked="false" aria-label="연간 결제 전환" data-billing-switch></button>
+        </div>
+      </div>
+
+      <div class="plan-grid" style="margin-bottom:48px;">
+        <div class="card plan">
+          <span class="eyebrow">스타터</span>
+          <h3 style="margin:0;">베이직</h3>
+          <div class="plan-price"><span data-price data-monthly="49,000원" data-annual="40,800원">49,000원</span><small data-period-label>/월 · 월 결제</small></div>
+          <p class="muted">소규모 팀의 첫 업무 자동화</p>
+          <ul class="plan-list">
+            <li>사용자 3명 · 워크스페이스 1개</li>
+            <li>견적·주문 관리 기본 모듈</li>
+            <li>월 500건 문서 처리</li>
+            <li>이메일 지원</li>
+          </ul>
+          <button class="btn btn-ghost" type="button">시작하기</button>
+        </div>
+
+        <div class="card plan featured">
+          <span class="plan-badge">가장 많이 선택</span>
+          <span class="eyebrow">성장팀</span>
+          <h3 style="margin:0;">프로</h3>
+          <div class="plan-price"><span data-price data-monthly="129,000원" data-annual="107,500원">129,000원</span><small data-period-label>/월 · 월 결제</small></div>
+          <p class="muted">견적·발주·정산을 한 흐름으로</p>
+          <ul class="plan-list">
+            <li>사용자 10명 · 워크스페이스 3개</li>
+            <li>견적 비교·칸반·캘린더 모듈</li>
+            <li>월 5,000건 문서 처리</li>
+            <li>AI 챗봇(RAG) 응대 포함</li>
+            <li>전화·채팅 지원</li>
+          </ul>
+          <button class="btn btn-primary" type="button">14일 무료로 시작</button>
+        </div>
+
+        <div class="card plan">
+          <span class="eyebrow">기업</span>
+          <h3 style="margin:0;">엔터프라이즈</h3>
+          <div class="plan-price"><span data-price data-monthly="299,000원" data-annual="249,000원">299,000원</span><small data-period-label>/월 · 월 결제</small></div>
+          <p class="muted">권한 분리와 전용 배포</p>
+          <ul class="plan-list">
+            <li>사용자·워크스페이스 무제한</li>
+            <li>역할별 권한(RBAC) 매트릭스</li>
+            <li>문서 처리 무제한 · 전용 스토리지</li>
+            <li>계약·세금계산서·정산 자동화</li>
+            <li>전담 매니저 · 도입 컨설팅</li>
+          </ul>
+          <button class="btn btn-ghost" type="button">도입 문의</button>
+        </div>
+      </div>
+
+      <span class="zone-tag">#3 정산 요약 · 월별 결제 내역</span>
+      <div class="section-head">
+        <h2 class="section-title">결제 · 정산 내역</h2>
+        <p class="section-desc">정산은 판매자별·월별 표가 기본입니다. 아래는 월별 결제 내역 예시입니다.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card"><p class="muted">이번 달 결제 예정</p><strong class="kpi">129,000원</strong></div>
+        <div class="card"><p class="muted">사용 좌석</p><strong class="kpi">8 / 10석</strong></div>
+        <div class="card"><p class="muted">다음 결제일</p><strong class="kpi">2027-01-05</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>기간</th><th>플랜</th><th>좌석</th><th>금액</th><th>상태</th><th>영수증</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2027-01</td><td>프로 (월 결제)</td><td>8석</td><td>129,000원</td>
+              <td><span class="tag info">결제 예정</span></td>
+              <td><button class="btn btn-ghost btn-sm" type="button" data-receipt>PDF</button></td>
+            </tr>
+            <tr>
+              <td>2026-12</td><td>프로 (월 결제)</td><td>8석</td><td>129,000원</td>
+              <td><span class="tag done">결제 완료</span></td>
+              <td><button class="btn btn-ghost btn-sm" type="button" data-receipt>PDF</button></td>
+            </tr>
+            <tr>
+              <td>2026-11</td><td>프로 (월 결제)</td><td>7석</td><td>129,000원</td>
+              <td><span class="tag done">결제 완료</span></td>
+              <td><button class="btn btn-ghost btn-sm" type="button" data-receipt>PDF</button></td>
+            </tr>
+            <tr>
+              <td>2026-10</td><td>베이직 (월 결제)</td><td>3석</td><td>49,000원</td>
+              <td><span class="tag done">결제 완료</span></td>
+              <td><button class="btn btn-ghost btn-sm" type="button" data-receipt>PDF</button></td>
+            </tr>
+            <tr>
+              <td>2026-09</td><td>베이직 (월 결제)</td><td>3석</td><td>49,000원</td>
+              <td><span class="tag">환불 완료</span></td>
+              <td><button class="btn btn-ghost btn-sm" type="button" data-receipt>PDF</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 12 · 결제 · 구독 · 정산 · 요금표 (S12) · 월간/연간 토글 JS 포함</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

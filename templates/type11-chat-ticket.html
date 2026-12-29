@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 11 · 채팅 · AI 챗봇(RAG) · 티켓 (S10+S11)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav aria-label="타입 메뉴">
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">1 랜딩</a>
+        <a href="type2-sidebar.html">2 문서</a>
+        <a href="type3-canvas.html">3 캔버스</a>
+        <a href="type4-list.html">4 목록</a>
+        <a href="type5-detail.html">5 상세</a>
+        <a href="type6-form.html">6 폼</a>
+        <a href="type7-compare-rfq.html">7 견적</a>
+        <a href="type8-kanban.html">8 칸반</a>
+        <a href="type9-calendar.html">9 캘린더</a>
+        <a href="type10-map-list.html">10 지도</a>
+        <a href="type11-chat-ticket.html">11 AI채팅</a>
+        <a href="type12-pricing-billing.html">12 요금</a>
+        <a href="type13-auth-rbac.html">13 권한</a>
+        <a href="type14-gallery-report.html">14 증빙</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sub-banner" data-zone="1">
+    <div class="container">
+      <span class="zone-tag">#1 안내 헤더</span>
+      <h1>채팅 · AI 챗봇(RAG) · 티켓</h1>
+      <p>대화 목록, 말풍선 스레드, AI 응답의 근거·출처 카드, 티켓 상태를 한 화면에 담았습니다. 아래 입력창에 메시지를 보내면 데모 AI 응답이 이어집니다.</p>
+    </div>
+  </section>
+
+  <section class="section" data-zone="2">
+    <div class="container">
+      <div class="chat-shell" data-chat-app>
+        <aside class="conv-list" aria-label="대화 목록">
+          <button class="conv active" type="button" data-conv="설비 점검 문의 · 김지원">
+            <span class="conv-avatar">김</span>
+            <span class="conv-body"><strong>설비 점검 문의</strong><span class="muted">콤프레셔 오일 교체 주기...</span></span>
+            <span class="conv-meta">10:42</span>
+          </button>
+          <button class="conv" type="button" data-conv="견적 문의 · 최민수">
+            <span class="conv-avatar">최</span>
+            <span class="conv-body"><strong>견적 문의</strong><span class="muted">쇼핑백 1만장 단가 문의</span></span>
+            <span class="conv-meta">10:15</span>
+          </button>
+          <button class="conv" type="button" data-conv="기술 지원 · 지원팀">
+            <span class="conv-avatar">지</span>
+            <span class="conv-body"><strong>기술 지원</strong><span class="muted">계정 권한 변경 요청</span></span>
+            <span class="conv-meta">어제</span>
+          </button>
+        </aside>
+
+        <div class="chat-main card">
+          <div class="chat-head">
+            <div>
+              <span class="zone-tag" style="margin-bottom:6px;">#2 말풍선 · AI 응답 · 근거 카드</span>
+              <strong data-chat-name>설비 점검 문의 · 김지원</strong>
+              <span class="muted">티켓 #1042 · AI 보조 응대</span>
+            </div>
+            <span class="tag mid" data-ticket-badge>처리중</span>
+          </div>
+
+          <div class="chat-thread" data-chat-thread>
+            <div class="msg user">
+              <span class="avatar">김</span>
+              <div class="bubble"><p>콤프레셔 오일은 몇 시간마다 갈아야 하나요?</p></div>
+            </div>
+            <div class="msg ai">
+              <span class="avatar">AI</span>
+              <div class="bubble">
+                <p>사내 설비 매뉴얼 기준으로 <strong>운전 500시간 또는 3개월</strong> 중 먼저 도래하는 시점에 교체합니다. 담당 정비사가 확인 후 작업을 등록하도록 안내드릴 수 있습니다.</p>
+                <div class="src-card">
+                  <strong>근거 문서 · 설비 유지관리 매뉴얼 v2.1 (p.12)</strong>
+                  <p class="src-snippet">정기점검 주기: 콤프레셔 오일은 500시간 또는 3개월 중 먼저 도래하는 시점에 교체한다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-quick">
+            <button type="button" class="chip" data-quick>오일 교체 주기</button>
+            <button type="button" class="chip" data-quick>점검 체크리스트</button>
+            <button type="button" class="chip" data-quick>견적서 발행은?</button>
+          </div>
+
+          <form class="chat-form" data-chat-form>
+            <input type="text" data-chat-input placeholder="메시지를 입력하세요" aria-label="메시지 입력" />
+            <button class="btn btn-primary" type="submit">전송</button>
+          </form>
+        </div>
+
+        <aside class="card ticket-panel" data-zone="3" aria-label="티켓 정보와 근거 문서">
+          <span class="zone-tag">#3 티켓 · 출처 패널</span>
+          <span class="eyebrow">Type 11 · S10 + S11</span>
+          <h2 style="font-size:var(--f3);margin:10px 0 4px;">티켓 #1042</h2>
+          <p class="muted">접수 2026-12-29 10:38 · 담당 지원팀</p>
+
+          <div class="field" style="margin-top:14px;">
+            <label>티켓 상태</label>
+            <div class="filter-bar" style="margin:0;">
+              <button class="chip" type="button" data-ticket-status data-tone="info">대기</button>
+              <button class="chip active" type="button" data-ticket-status data-tone="mid">처리중</button>
+              <button class="chip" type="button" data-ticket-status data-tone="done">완료</button>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <h3 style="font-size:1rem;">참조 문서 (RAG)</h3>
+          <ul class="doc-list">
+            <li><strong>설비 유지관리 매뉴얼 v2.1</strong><span class="muted">p.12 · 정기점검 주기</span></li>
+            <li><strong>콤프레셔 안전 점검표</strong><span class="muted">p.3 · 일일 점검 항목</span></li>
+          </ul>
+          <p class="muted" style="margin-top:12px;">※ 출처 없는 AI 답변은 표시하지 않습니다. (RAG 4단: 모델 선정 → 수집·임베딩 → 벡터 검색 → 답변)</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 11 · 채팅 · AI 챗봇(RAG) · 티켓 (S10+S11) · 메시지 전송/상태 변경 JS 포함</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

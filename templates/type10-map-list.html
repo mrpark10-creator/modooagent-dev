@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 10 · 지도 · 위치 리스트 전환 (S08)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav aria-label="타입 메뉴">
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">1 랜딩</a>
+        <a href="type2-sidebar.html">2 문서</a>
+        <a href="type3-canvas.html">3 캔버스</a>
+        <a href="type4-list.html">4 목록</a>
+        <a href="type5-detail.html">5 상세</a>
+        <a href="type6-form.html">6 폼</a>
+        <a href="type7-compare-rfq.html">7 견적</a>
+        <a href="type8-kanban.html">8 칸반</a>
+        <a href="type9-calendar.html">9 캘린더</a>
+        <a href="type10-map-list.html">10 지도</a>
+        <a href="type11-chat-ticket.html">11 AI채팅</a>
+        <a href="type12-pricing-billing.html">12 요금</a>
+        <a href="type13-auth-rbac.html">13 권한</a>
+        <a href="type14-gallery-report.html">14 증빙</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sub-banner" data-zone="1">
+    <div class="container">
+      <span class="zone-tag">#1 안내 헤더</span>
+      <h1>지도 · 위치 리스트 전환</h1>
+      <p>검색과 유형 필터로 장소를 좁히고, 왼쪽 리스트와 오른쪽 지도 마커를 연동해 선택합니다. 상단 토글로 리스트만·지도만 보기로 전환합니다.</p>
+    </div>
+  </section>
+
+  <section class="section" data-zone="2">
+    <div class="container">
+      <span class="zone-tag">#2 검색 · 필터 · 뷰 전환 · 리스트/지도 연동</span>
+
+      <div class="map-toolbar">
+        <input class="map-search" type="search" data-place-search placeholder="지역·업체명 검색 (예: 성수, 정비)" aria-label="장소 검색" />
+        <div class="filter-bar" style="margin:0;" role="tablist" aria-label="장소 유형 필터">
+          <button class="chip active" type="button" data-place-type="all">전체</button>
+          <button class="chip" type="button" data-place-type="repair">정비</button>
+          <button class="chip" type="button" data-place-type="rental">렌탈</button>
+          <button class="chip" type="button" data-place-type="parking">주차</button>
+        </div>
+        <div class="view-toggle" role="group" aria-label="보기 전환">
+          <button type="button" class="active" data-view-btn="split">분할</button>
+          <button type="button" data-view-btn="list">리스트</button>
+          <button type="button" data-view-btn="map">지도</button>
+        </div>
+      </div>
+
+      <div class="map-shell" data-map-shell>
+        <div class="list-pane">
+          <p class="muted" data-place-count style="margin-bottom:8px;">5곳 표시</p>
+          <div class="place-list" data-place-list>
+            <button class="place active" type="button" data-place="p1" data-type="repair" data-name="한빛 정비센터" data-addr="서울 성동구 성수이로 12 · 0.4km" data-meta="★ 4.8 (128) · 정비 · 오늘 18:00까지" data-keywords="성수 정비 콤프레셔 수리">
+              <span class="place-top"><strong>한빛 정비센터</strong><span class="tag done">영업 중</span></span>
+              <span class="muted">서울 성동구 성수이로 12 · 0.4km</span>
+              <span class="place-meta">★ 4.8 (128) · 정비 · 오늘 18:00까지</span>
+            </button>
+            <button class="place" type="button" data-place="p2" data-type="rental" data-name="이음 렌탈 스튜디오" data-addr="서울 성동구 아차산로 45 · 0.9km" data-meta="★ 4.5 (42) · 렌탈 · 당일 대여 가능" data-keywords="성수 렌탈 스튜디오 장비">
+              <span class="place-top"><strong>이음 렌탈 스튜디오</strong><span class="tag done">영업 중</span></span>
+              <span class="muted">서울 성동구 아차산로 45 · 0.9km</span>
+              <span class="place-meta">★ 4.5 (42) · 렌탈 · 당일 대여 가능</span>
+            </button>
+            <button class="place" type="button" data-place="p3" data-type="parking" data-name="성수 공영주차장" data-addr="서울 성동구 성수이로7길 3 · 0.6km" data-meta="★ 4.2 (310) · 주차 · 24시간" data-keywords="성수 주차장 주차">
+              <span class="place-top"><strong>성수 공영주차장</strong><span class="tag info">24시간</span></span>
+              <span class="muted">서울 성동구 성수이로7길 3 · 0.6km</span>
+              <span class="place-meta">★ 4.2 (310) · 주차 · 24시간</span>
+            </button>
+            <button class="place" type="button" data-place="p4" data-type="repair" data-name="미금 설비 대리점" data-addr="경기 성남시 분당구 금곡로 88 · 1.8km" data-meta="★ 4.7 (64) · 정비 · 오늘 17:00까지" data-keywords="미금 설비 대리점 수리">
+              <span class="place-top"><strong>미금 설비 대리점</strong><span class="tag done">영업 중</span></span>
+              <span class="muted">경기 성남시 분당구 금곡로 88 · 1.8km</span>
+              <span class="place-meta">★ 4.7 (64) · 정비 · 오늘 17:00까지</span>
+            </button>
+            <button class="place" type="button" data-place="p5" data-type="rental" data-name="오름 카셰어링" data-addr="서울 성동구 뚝섬로 21 · 1.2km" data-meta="★ 4.3 (97) · 렌탈 · 24시간" data-keywords="성수 렌탈 카셰어링 차량">
+              <span class="place-top"><strong>오름 카셰어링</strong><span class="tag info">24시간</span></span>
+              <span class="muted">서울 성동구 뚝섬로 21 · 1.2km</span>
+              <span class="place-meta">★ 4.3 (97) · 렌탈 · 24시간</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="map-pane">
+          <div class="map-canvas" data-map-canvas aria-label="가상 지도 (장소 마커)">
+            <button class="map-marker active" type="button" data-marker="p1" style="left:30%;top:32%;" aria-label="한빛 정비센터 위치">1</button>
+            <button class="map-marker" type="button" data-marker="p2" style="left:64%;top:24%;" aria-label="이음 렌탈 스튜디오 위치">2</button>
+            <button class="map-marker" type="button" data-marker="p3" style="left:46%;top:58%;" aria-label="성수 공영주차장 위치">3</button>
+            <button class="map-marker" type="button" data-marker="p4" style="left:80%;top:66%;" aria-label="미금 설비 대리점 위치">4</button>
+            <button class="map-marker" type="button" data-marker="p5" style="left:22%;top:72%;" aria-label="오름 카셰어링 위치">5</button>
+
+            <div class="map-popup show" data-map-popup>
+              <div class="card-top" style="margin-bottom:4px;">
+                <strong data-popup-name>한빛 정비센터</strong>
+                <button class="btn btn-ghost btn-sm" type="button" data-popup-close aria-label="팝업 닫기">✕</button>
+              </div>
+              <p class="muted" data-popup-addr>서울 성동구 성수이로 12 · 0.4km</p>
+              <p style="margin-top:6px;" data-popup-meta>★ 4.8 (128) · 정비 · 오늘 18:00까지</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 10 · 지도 · 위치 리스트 전환 (S08) · 마커 연동/뷰 전환 JS 포함 (가상 지도)</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

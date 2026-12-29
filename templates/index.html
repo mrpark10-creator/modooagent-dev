@@ -4,25 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>홈페이지 표준 타입 템플릿 카탈로그 (v1)</title>
+  <title>홈페이지 표준 타입 템플릿 카탈로그 (v2 · 14종)</title>
   <link rel="stylesheet" href="tokens.css" />
   <link rel="stylesheet" href="layout.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">L</span>
-        <span>표준 템플릿</span>
-      </a>
-      <nav class="nav" data-nav aria-label="주 메뉴">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav aria-label="타입 메뉴">
         <a href="index.html">전체</a>
-        <a href="type1-landing.html">Type 1 랜딩</a>
-        <a href="type2-sidebar.html">Type 2 문서</a>
-        <a href="type3-canvas.html">Type 3 캔버스</a>
-        <a href="type4-list.html">Type 4 목록</a>
-        <a href="type5-detail.html">Type 5 상세</a>
-        <a href="type6-form.html">Type 6 문의</a>
+        <a href="type1-landing.html">1 랜딩</a>
+        <a href="type2-sidebar.html">2 문서</a>
+        <a href="type3-canvas.html">3 캔버스</a>
+        <a href="type4-list.html">4 목록</a>
+        <a href="type5-detail.html">5 상세</a>
+        <a href="type6-form.html">6 폼</a>
+        <a href="type7-compare-rfq.html">7 견적</a>
+        <a href="type8-kanban.html">8 칸반</a>
+        <a href="type9-calendar.html">9 캘린더</a>
+        <a href="type10-map-list.html">10 지도</a>
+        <a href="type11-chat-ticket.html">11 AI채팅</a>
+        <a href="type12-pricing-billing.html">12 요금</a>
+        <a href="type13-auth-rbac.html">13 권한</a>
+        <a href="type14-gallery-report.html">14 증빙</a>
       </nav>
       <div class="header-actions">
         <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
@@ -33,13 +38,13 @@
 
   <section class="hero">
     <div class="container hero-inner">
-      <span class="eyebrow">HTML · CSS · JavaScript 표준 세트</span>
-      <h1>메뉴 <code>[L] [1]~[8]</code>에 바로 끼워 쓰는<br />홈페이지 표준 타입 6종</h1>
-      <p>스케치해 주신 핵심 3종(Type 1~3)에 하위 페이지 표준 3종(목록·상세·문의 폼)을 더해, 프로젝트마다 레이아웃을 새로 짜지 않고 <strong>내용만 교체</strong>해 조립할 수 있게 정리했습니다. 상단 <strong>영역 보기</strong>를 누르면 <code>#1 · #2 · #3</code> 구획이 표시됩니다.</p>
+      <span class="eyebrow">HTML · CSS · JavaScript 표준 세트 · v2.0</span>
+      <h1>메뉴 <code>[L] [1]~[8]</code>에 바로 끼워 쓰는<br />홈페이지 표준 타입 14종</h1>
+      <p>스케치 핵심 3종(Type 1~3)과 하위 페이지 3종(목록·상세·문의 폼)에, 디몬스터 화면 유형 카탈로그의 <strong>S01~S16</strong>을 반영한 업무·거래 4종(Type 7~10)과 AI·결제·권한 4종(Type 11~14)을 더했습니다. 프로젝트마다 레이아웃을 새로 짜지 않고 <strong>내용만 교체</strong>해 조립합니다. 상단 <strong>영역 보기</strong>를 누르면 <code>#1 · #2 · #3</code> 구획이 표시됩니다.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="type1-landing.html">Type 1 랜딩 열기</a>
-        <a class="btn btn-ghost" href="type2-sidebar.html">Type 2 문서형 열기</a>
-        <a class="btn btn-ghost" href="type3-canvas.html">Type 3 캔버스 열기</a>
+        <a class="btn btn-ghost" href="type8-kanban.html">Type 8 칸반 열기</a>
+        <a class="btn btn-ghost" href="type11-chat-ticket.html">Type 11 AI 채팅 열기</a>
       </div>
     </div>
   </section>
@@ -47,21 +52,31 @@
   <section class="section">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">표준 페이지 타입 6종</h2>
-        <p class="section-desc">모든 파일은 외부 프레임워크 없이 순수 HTML · CSS · JS로 동작하며 모바일 가독성 하한(16px / 줄간격 1.68+)을 적용했습니다.</p>
+        <h2 class="section-title">표준 페이지 타입 14종</h2>
+        <p class="section-desc">모든 파일은 외부 프레임워크 없이 순수 HTML · CSS · JS로 동작하며 모바일 가독성 하한(16px / 줄간격 1.68+)을 적용했습니다. 카테고리 탭으로 골라 보세요.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="카테고리 필터">
+        <button class="chip active" type="button" data-filter="all">전체 (14종)</button>
+        <button class="chip" type="button" data-filter="basic">기본·랜딩 (1~3)</button>
+        <button class="chip" type="button" data-filter="sub">하위·목록 (4~6)</button>
+        <button class="chip" type="button" data-filter="work">업무·거래 (7~10)</button>
+        <button class="chip" type="button" data-filter="ai">AI·결제·권한 (11~14)</button>
       </div>
 
       <div class="grid-3">
-        <a class="card" href="type1-landing.html">
+        <a class="card" href="type1-landing.html" data-category="basic">
+          <div class="card-top"><span class="s-badge">S16</span><span class="type-no">Type 1</span></div>
           <div class="wf">
             <div class="wf-box wf-brand" style="height:36px;">#1 히어로 · 배너</div>
             <div class="wf-box" style="flex:1;">#2 본문 단일 섹션</div>
           </div>
-          <h3>Type 1 · 단일 컬럼 (랜딩)</h3>
+          <h3>단일 컬럼 (랜딩)</h3>
           <p>첫 화면 히어로(#1) + 핵심 가치·특징·CTA 본문(#2). 메인 랜딩·회사/서비스 소개용.</p>
         </a>
 
-        <a class="card" href="type2-sidebar.html">
+        <a class="card" href="type2-sidebar.html" data-category="basic">
+          <div class="card-top"><span class="s-badge">S02 · S16</span><span class="type-no">Type 2</span></div>
           <div class="wf">
             <div class="wf-box wf-navy" style="height:28px;">#1 상단 배너</div>
             <div class="wf-row">
@@ -69,20 +84,22 @@
               <div class="wf-box" style="flex:1;">#2 메인 콘텐츠</div>
             </div>
           </div>
-          <h3>Type 2 · 사이드바 2단 (문서)</h3>
+          <h3>사이드바 2단 (문서)</h3>
           <p>상단 배너(#1) + 좌측 목차(#3) + 우측 본문(#2). 매뉴얼·SOP·가이드·제품 카탈로그용.</p>
         </a>
 
-        <a class="card" href="type3-canvas.html">
+        <a class="card" href="type3-canvas.html" data-category="basic">
+          <div class="card-top"><span class="s-badge">S01</span><span class="type-no">Type 3</span></div>
           <div class="wf">
             <div class="wf-box wf-navy" style="height:22px;">슬림 툴바</div>
-            <div class="wf-box wf-brand" style="flex:1;">풀와이드 작업 캔버스</div>
+            <div class="wf-box wf-brand" style="flex:1;">KPI 카드 + 풀와이드 작업 캔버스</div>
           </div>
-          <h3>Type 3 · 풀 캔버스 (도구)</h3>
-          <p>얇은 툴바 + 넓은 작업 공간. 대시보드·견적 계산기·비교표·갤러리·지도용.</p>
+          <h3>풀 캔버스 (도구 · 대시보드)</h3>
+          <p>얇은 툴바 + 넓은 작업 공간과 KPI 카드. 통합 대시보드·진단 도구·비교표·갤러리용.</p>
         </a>
 
-        <a class="card" href="type4-list.html">
+        <a class="card" href="type4-list.html" data-category="sub">
+          <div class="card-top"><span class="s-badge">S02</span><span class="type-no">Type 4</span></div>
           <div class="wf">
             <div class="wf-box wf-brand" style="height:22px;">필터 탭</div>
             <div class="wf-row">
@@ -91,32 +108,186 @@
               <div class="wf-box" style="flex:1;">카드</div>
             </div>
           </div>
-          <h3>Type 4 · 목록 · 카드 그리드</h3>
+          <h3>목록 · 카드 그리드</h3>
           <p>카테고리 필터 JS 포함. 사례·포트폴리오·공지사항·뉴스·제품 목록용.</p>
         </a>
 
-        <a class="card" href="type5-detail.html">
+        <a class="card" href="type5-detail.html" data-category="sub">
+          <div class="card-top"><span class="s-badge">S03 · S16</span><span class="type-no">Type 5</span></div>
           <div class="wf">
             <div class="wf-box wf-navy" style="height:24px;">제목 · 메타 정보</div>
             <div class="wf-box" style="flex:1;">가독성 중심 본문 · FAQ</div>
           </div>
-          <h3>Type 5 · 상세 · 아티클 · FAQ</h3>
+          <h3>상세 · 아티클 · FAQ</h3>
           <p>폭 820px 읽기 최적화 본문 + 아코디언 FAQ. 게시글 상세·케이스 스터디·약관용.</p>
         </a>
 
-        <a class="card" href="type6-form.html">
+        <a class="card" href="type6-form.html" data-category="sub">
+          <div class="card-top"><span class="s-badge">S04</span><span class="type-no">Type 6</span></div>
           <div class="wf">
             <div class="wf-box wf-navy" style="height:24px;">안내 헤더</div>
             <div class="wf-box wf-brand" style="flex:1;">입력 폼 · 검증 · 완료</div>
           </div>
-          <h3>Type 6 · 문의 · 신청 폼</h3>
-          <p>필수값 검증 및 완료 안내 JS 포함. 상담 신청·RFQ 견적 요청·뉴스레터용.</p>
+          <h3>문의 · 신청 폼</h3>
+          <p>필수값 검증 및 완료 안내 JS 포함. 상담 신청·RFQ 견적 요청·신규 등록 폼용.</p>
+        </a>
+
+        <a class="card" href="type7-compare-rfq.html" data-category="work">
+          <div class="card-top"><span class="s-badge">S05</span><span class="type-no">Type 7</span></div>
+          <div class="wf">
+            <div class="wf-box wf-brand" style="height:20px;">요청 조건 · 진행 단계</div>
+            <div class="wf-row">
+              <div class="wf-box" style="flex:1;">업체 A</div>
+              <div class="wf-box wf-navy" style="flex:1;">업체 B</div>
+              <div class="wf-box" style="flex:1;">업체 C</div>
+            </div>
+            <div class="wf-box" style="height:20px;">선택 바 · 계약</div>
+          </div>
+          <h3>견적 · 비교견적 빌더</h3>
+          <p>요청 조건 요약 + 복수 업체 견적 비교표 + 선택 상태 토글. 요청→비교→계약 흐름용.</p>
+        </a>
+
+        <a class="card" href="type8-kanban.html" data-category="work">
+          <div class="card-top"><span class="s-badge">S06</span><span class="type-no">Type 8</span></div>
+          <div class="wf">
+            <div class="wf-row">
+              <div class="wf-box" style="flex:1;">접수</div>
+              <div class="wf-box wf-brand" style="flex:1;">진행</div>
+              <div class="wf-box" style="flex:1;">승인 대기</div>
+              <div class="wf-box" style="flex:1;">완료</div>
+            </div>
+            <div class="wf-box wf-navy" style="height:20px;">단계 이동 · 승인 / 반려</div>
+          </div>
+          <h3>칸반 · 상태 파이프라인 · 결재</h3>
+          <p>4열 보드 + 단계 이동/승인·반려 사유 입력 JS. 접수→배정→진행→완료 업무용.</p>
+        </a>
+
+        <a class="card" href="type9-calendar.html" data-category="work">
+          <div class="card-top"><span class="s-badge">S07</span><span class="type-no">Type 9</span></div>
+          <div class="wf">
+            <div class="wf-row">
+              <div class="wf-box" style="flex:1.3;">월간 캘린더</div>
+              <div class="wf-box wf-brand" style="flex:1;">날짜 → 시간 슬롯</div>
+            </div>
+            <div class="wf-box wf-navy" style="height:20px;">예약 확인 · 확정</div>
+          </div>
+          <h3>캘린더 · 예약 · 스케줄러</h3>
+          <p>월간 캘린더 + 날짜 선택 시 시간 슬롯 표시 + 예약 확인 안내. 강의·매장·장비 예약용.</p>
+        </a>
+
+        <a class="card" href="type10-map-list.html" data-category="work">
+          <div class="card-top"><span class="s-badge">S08</span><span class="type-no">Type 10</span></div>
+          <div class="wf">
+            <div class="wf-box wf-brand" style="height:20px;">검색 · 필터 · 뷰 전환</div>
+            <div class="wf-row">
+              <div class="wf-box" style="flex:1;">장소 리스트</div>
+              <div class="wf-box wf-navy" style="flex:1.3;">가상 지도 · 마커</div>
+            </div>
+          </div>
+          <h3>지도 · 위치 리스트 전환</h3>
+          <p>좌측 리스트 ↔ 우측 지도 마커 연동 선택, 리스트/지도 뷰 전환. 매장·배송·방문·주차용.</p>
+        </a>
+
+        <a class="card" href="type11-chat-ticket.html" data-category="ai">
+          <div class="card-top"><span class="s-badge">S10 · S11</span><span class="type-no">Type 11</span></div>
+          <div class="wf">
+            <div class="wf-row">
+              <div class="wf-box" style="width:24%;">대화 목록</div>
+              <div class="wf-box wf-brand" style="flex:1;">말풍선 · AI 응답</div>
+              <div class="wf-box" style="width:24%;">근거·티켓</div>
+            </div>
+            <div class="wf-box wf-navy" style="height:20px;">메시지 입력 · 전송</div>
+          </div>
+          <h3>채팅 · AI 챗봇(RAG) · 티켓</h3>
+          <p>대화 목록 + 말풍선 + AI 근거/출처 카드 + 티켓 상태 + 메시지 전송 데모 JS.</p>
+        </a>
+
+        <a class="card" href="type12-pricing-billing.html" data-category="ai">
+          <div class="card-top"><span class="s-badge">S12</span><span class="type-no">Type 12</span></div>
+          <div class="wf">
+            <div class="wf-box wf-brand" style="height:20px;">월간 ↔ 연간 토글</div>
+            <div class="wf-row">
+              <div class="wf-box" style="flex:1;">베이직</div>
+              <div class="wf-box wf-navy" style="flex:1;">프로</div>
+              <div class="wf-box" style="flex:1;">엔터프라이즈</div>
+            </div>
+            <div class="wf-box" style="height:20px;">월별 정산 표</div>
+          </div>
+          <h3>결제 · 구독 · 정산 · 요금표</h3>
+          <p>월간/연간 토글 + 3단 요금 카드 + 월별 정산 내역 표. 구독·요금제·정산 화면용.</p>
+        </a>
+
+        <a class="card" href="type13-auth-rbac.html" data-category="ai">
+          <div class="card-top"><span class="s-badge">S13</span><span class="type-no">Type 13</span></div>
+          <div class="wf">
+            <div class="wf-row">
+              <div class="wf-box wf-brand" style="flex:1;">로그인 · 가입 탭</div>
+              <div class="wf-box wf-navy" style="flex:1.4;">역할×메뉴 권한 표</div>
+            </div>
+            <div class="wf-box" style="height:20px;">승인제 · 소셜 로그인</div>
+          </div>
+          <h3>회원 · 권한(RBAC) · 로그인</h3>
+          <p>로그인/회원가입 탭 + 역할×메뉴×버튼 권한 매트릭스 토글. 거의 모든 프로젝트의 기본 화면.</p>
+        </a>
+
+        <a class="card" href="type14-gallery-report.html" data-category="ai">
+          <div class="card-top"><span class="s-badge">S14 · S15</span><span class="type-no">Type 14</span></div>
+          <div class="wf">
+            <div class="wf-box wf-brand" style="height:20px;">PDF · 엑셀 내보내기</div>
+            <div class="wf-row">
+              <div class="wf-box" style="flex:1;">증빙 1</div>
+              <div class="wf-box" style="flex:1;">증빙 2</div>
+              <div class="wf-box" style="flex:1;">증빙 3</div>
+            </div>
+            <div class="wf-box wf-navy" style="height:20px;">프로필 · 평점 · 리뷰</div>
+          </div>
+          <h3>증빙 갤러리 · 리포트 · 프로필/리뷰</h3>
+          <p>사진 증빙 카드 그리드 + PDF/엑셀 출력 바 + 전문가 프로필·평점/리뷰 리스트.</p>
         </a>
       </div>
     </div>
   </section>
 
   <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">화면 유형 코드 <code>S01~S16</code> → 표준 타입 매핑</h2>
+        <p class="section-desc">디몬스터 화면 유형 카탈로그의 16개 코드를 이 템플릿 세트의 어느 파일로 받는지 정리했습니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>코드</th>
+              <th>화면 유형</th>
+              <th>표준 타입</th>
+              <th>파일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>S01</strong></td><td>통합 대시보드·KPI</td><td>Type 3 · 풀 캔버스 (KPI 카드 내장)</td><td><code>type3-canvas.html</code></td></tr>
+            <tr><td><strong>S02</strong></td><td>목록·필터·검색 그리드</td><td>Type 4 · 목록 카드 그리드</td><td><code>type4-list.html</code></td></tr>
+            <tr><td><strong>S03</strong></td><td>상세·이력 타임라인 뷰</td><td>Type 5 · 상세·아티클</td><td><code>type5-detail.html</code></td></tr>
+            <tr><td><strong>S04</strong></td><td>등록 폼·OCR/엑셀 업로드</td><td>Type 6 · 문의·신청 폼</td><td><code>type6-form.html</code></td></tr>
+            <tr><td><strong>S05</strong></td><td>견적·비교견적 빌더</td><td>Type 7 · 견적 비교 빌더</td><td><code>type7-compare-rfq.html</code></td></tr>
+            <tr><td><strong>S06</strong></td><td>칸반·상태 파이프라인·결재</td><td>Type 8 · 칸반 보드</td><td><code>type8-kanban.html</code></td></tr>
+            <tr><td><strong>S07</strong></td><td>캘린더·예약·스케줄러</td><td>Type 9 · 캘린더·예약</td><td><code>type9-calendar.html</code></td></tr>
+            <tr><td><strong>S08</strong></td><td>지도·실시간 위치 추적</td><td>Type 10 · 지도·리스트 전환</td><td><code>type10-map-list.html</code></td></tr>
+            <tr><td><strong>S09</strong></td><td>QR·바코드·현장 점검 모바일</td><td>Type 14(현장 증빙) · Type 6(등록 폼)</td><td><code>type14-gallery-report.html</code></td></tr>
+            <tr><td><strong>S10</strong></td><td>채팅·알림·티켓/CS</td><td>Type 11 · 채팅·티켓</td><td><code>type11-chat-ticket.html</code></td></tr>
+            <tr><td><strong>S11</strong></td><td>AI 챗봇·RAG·인식/분석</td><td>Type 11 · AI 응답·근거 카드</td><td><code>type11-chat-ticket.html</code></td></tr>
+            <tr><td><strong>S12</strong></td><td>결제·정산·구독·좌석</td><td>Type 12 · 요금·정산</td><td><code>type12-pricing-billing.html</code></td></tr>
+            <tr><td><strong>S13</strong></td><td>회원·권한(RBAC)·거래처 포털</td><td>Type 13 · 로그인·권한 매트릭스</td><td><code>type13-auth-rbac.html</code></td></tr>
+            <tr><td><strong>S14</strong></td><td>증빙 갤러리·리포트 내보내기</td><td>Type 14 · 증빙 갤러리</td><td><code>type14-gallery-report.html</code></td></tr>
+            <tr><td><strong>S15</strong></td><td>매칭·프로필·리뷰</td><td>Type 14 · 프로필·평점·리뷰</td><td><code>type14-gallery-report.html</code></td></tr>
+            <tr><td><strong>S16</strong></td><td>콘텐츠·설문·랜딩</td><td>Type 1 · 단일 컬럼 랜딩</td><td><code>type1-landing.html</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">상단 메뉴 <code>[L] [1]~[8]</code> 매핑 예시</h2>
@@ -137,11 +308,45 @@
             <tr><td><strong>[1]</strong></td><td>회사 소개</td><td>Type 1 · 단일 컬럼</td><td><code>type1-landing.html</code></td></tr>
             <tr><td><strong>[2]</strong></td><td>솔루션 / 서비스</td><td>Type 2 · 사이드바 2단</td><td><code>type2-sidebar.html</code></td></tr>
             <tr><td><strong>[3]</strong></td><td>이용 가이드 / SOP</td><td>Type 2 · 사이드바 2단</td><td><code>type2-sidebar.html</code></td></tr>
-            <tr><td><strong>[4]</strong></td><td>데모 / 견적 진단</td><td>Type 3 · 풀 캔버스</td><td><code>type3-canvas.html</code></td></tr>
+            <tr><td><strong>[4]</strong></td><td>데모 / 견적 진단</td><td>Type 3 · 풀 캔버스 / Type 7 · 견적 비교</td><td><code>type3-canvas.html</code> · <code>type7-compare-rfq.html</code></td></tr>
             <tr><td><strong>[5]</strong></td><td>도입 사례</td><td>Type 4 · 목록 그리드</td><td><code>type4-list.html</code></td></tr>
-            <tr><td><strong>[6]</strong></td><td>소식 / 공지</td><td>Type 4 → Type 5 상세</td><td><code>type4-list.html</code></td></tr>
-            <tr><td><strong>[7]</strong></td><td>자주 묻는 질문</td><td>Type 5 · 아코디언</td><td><code>type5-detail.html</code></td></tr>
+            <tr><td><strong>[6]</strong></td><td>소식 / 공지</td><td>Type 4 → Type 5 상세</td><td><code>type4-list.html</code> → <code>type5-detail.html</code></td></tr>
+            <tr><td><strong>[7]</strong></td><td>자주 묻는 질문</td><td>Type 5 · 아코디언 / Type 11 · AI 챗봇</td><td><code>type5-detail.html</code> · <code>type11-chat-ticket.html</code></td></tr>
             <tr><td><strong>[8]</strong></td><td>도입 문의</td><td>Type 6 · 신청 폼</td><td><code>type6-form.html</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">디몬스터 아키타입 <code>A01~A12</code> → 추천 타입 조합</h2>
+        <p class="section-desc">프로젝트 성격(아키타입)을 고르면 필수 MVP 화면 코드를 이 템플릿 세트의 타입으로 바로 옮길 수 있습니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>아키타입</th>
+              <th>필수 MVP 코드</th>
+              <th>추천 타입 조합</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>A01</strong> 제조 ERP·MES·설비</td><td><code>S13 S02 S04 S09 S06 S14</code></td><td>Type 13 · 4 · 6 · 14 · 8</td></tr>
+            <tr><td><strong>A02</strong> 물류·발주·수출입·B2B 도매</td><td><code>S13 S02 S04 S06 S12 S10</code></td><td>Type 13 · 4 · 6 · 8 · 12 · 11</td></tr>
+            <tr><td><strong>A03</strong> 사내업무·현장점검·안전</td><td><code>S13 S01 S02 S04 S07 S09</code></td><td>Type 13 · 3 · 4 · 6 · 9 · 14</td></tr>
+            <tr><td><strong>A04</strong> 비교견적·역경매·전문가 매칭</td><td><code>S13 S04 S05 S06 S10 S12</code></td><td>Type 13 · 6 · 7 · 8 · 11 · 12</td></tr>
+            <tr><td><strong>A05</strong> AI·RAG·챗봇·인식/분석</td><td><code>S11 S04 S16 S13 S02</code></td><td>Type 11 · 6 · 1 · 13 · 4</td></tr>
+            <tr><td><strong>A06</strong> 커머스·공동구매·입점몰·구독</td><td><code>S13 S02 S03 S04 S12 S06</code></td><td>Type 13 · 4 · 5 · 6 · 12 · 8</td></tr>
+            <tr><td><strong>A07</strong> 예약·렌탈·공간·이동</td><td><code>S13 S02 S07 S08 S12 S09</code></td><td>Type 13 · 4 · 9 · 10 · 12 · 14</td></tr>
+            <tr><td><strong>A08</strong> 커뮤니티·채팅·매칭</td><td><code>S13 S02 S16 S10 S15 S12</code></td><td>Type 13 · 4 · 1 · 11 · 14 · 12</td></tr>
+            <tr><td><strong>A09</strong> 교육·LMS·강의·원서</td><td><code>S13 S02 S03 S04 S14 S12</code></td><td>Type 13 · 4 · 5 · 6 · 14 · 12</td></tr>
+            <tr><td><strong>A10</strong> 병원·건강·금융·보험·부동산</td><td><code>S13 S02 S03 S04 S06 S10</code></td><td>Type 13 · 4 · 5 · 6 · 8 · 11</td></tr>
+            <tr><td><strong>A11</strong> 랜딩·홍보·체험단·콘텐츠</td><td><code>S16 S13 S02</code></td><td>Type 1 · 13 · 4</td></tr>
+            <tr><td><strong>A12</strong> 메타버스·포털·생활(운세·부고·리워드)</td><td><code>S13 S02 S16 S04 S12 S10</code></td><td>Type 13 · 4 · 1 · 6 · 12 · 11</td></tr>
           </tbody>
         </table>
       </div>
@@ -150,8 +355,8 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>표준 홈페이지 타입 템플릿 v1.0 · 순수 HTML / CSS / JS</span>
-      <span>기준: standards/웹디자인_색상_폰트_표준템플릿.md</span>
+      <span>표준 홈페이지 타입 템플릿 v2.0 (14종) · 순수 HTML / CSS / JS</span>
+      <span>기준: standards/웹디자인_색상_폰트_표준템플릿.md · 디몬스터 화면유형 카탈로그 S01~S16 · A01~A12</span>
     </div>
   </footer>
   <script src="app.js"></script>

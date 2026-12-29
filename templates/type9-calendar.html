@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 9 · 캘린더 · 예약 · 스케줄러 (S07)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav aria-label="타입 메뉴">
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">1 랜딩</a>
+        <a href="type2-sidebar.html">2 문서</a>
+        <a href="type3-canvas.html">3 캔버스</a>
+        <a href="type4-list.html">4 목록</a>
+        <a href="type5-detail.html">5 상세</a>
+        <a href="type6-form.html">6 폼</a>
+        <a href="type7-compare-rfq.html">7 견적</a>
+        <a href="type8-kanban.html">8 칸반</a>
+        <a href="type9-calendar.html">9 캘린더</a>
+        <a href="type10-map-list.html">10 지도</a>
+        <a href="type11-chat-ticket.html">11 AI채팅</a>
+        <a href="type12-pricing-billing.html">12 요금</a>
+        <a href="type13-auth-rbac.html">13 권한</a>
+        <a href="type14-gallery-report.html">14 증빙</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sub-banner" data-zone="1">
+    <div class="container">
+      <span class="zone-tag">#1 안내 헤더</span>
+      <h1>캘린더 · 예약 · 스케줄러</h1>
+      <p>월간 캘린더에서 날짜를 고르면 오른쪽에 예약 가능한 시간 슬롯이 나옵니다. 시간과 자원을 고르고 예약을 확정해 보세요.</p>
+    </div>
+  </section>
+
+  <section class="section" data-zone="2">
+    <div class="container">
+      <div class="cal-layout">
+        <div class="card" data-zone="2">
+          <span class="zone-tag">#2 월간 캘린더 · 날짜 선택</span>
+          <div class="cal-head">
+            <span class="cal-month" aria-live="polite">2026년 12월</span>
+            <span class="muted">평일 선택 가능 · 주말·휴무일 마감</span>
+          </div>
+          <div class="cal-grid" data-cal-grid role="grid" aria-label="2026년 12월 캘린더">
+            <div class="cal-dow sun" role="columnheader">일</div>
+            <div class="cal-dow" role="columnheader">월</div>
+            <div class="cal-dow" role="columnheader">화</div>
+            <div class="cal-dow" role="columnheader">수</div>
+            <div class="cal-dow" role="columnheader">목</div>
+            <div class="cal-dow" role="columnheader">금</div>
+            <div class="cal-dow sat" role="columnheader">토</div>
+
+            <span class="cal-day muted" aria-hidden="true">29</span>
+            <span class="cal-day muted" aria-hidden="true">30</span>
+            <button class="cal-day" type="button" data-date="2026-12-01">1<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-02">2<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-03">3<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-04">4<span class="cal-dot"></span></button>
+            <button class="cal-day disabled" type="button" disabled title="주말 휴무">5</button>
+
+            <button class="cal-day disabled" type="button" disabled title="주말 휴무">6</button>
+            <button class="cal-day" type="button" data-date="2026-12-07">7<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-08">8<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-09">9<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-10">10<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-11">11<span class="cal-dot"></span></button>
+            <button class="cal-day disabled" type="button" disabled title="주말 휴무">12</button>
+
+            <button class="cal-day disabled" type="button" disabled title="주말 휴무">13</button>
+            <button class="cal-day" type="button" data-date="2026-12-14">14<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-15">15<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-16">16<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-17">17<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-18">18<span class="cal-dot"></span></button>
+            <button class="cal-day disabled" type="button" disabled title="주말 휴무">19</button>
+
+            <button class="cal-day disabled" type="button" disabled title="주말 휴무">20</button>
+            <button class="cal-day" type="button" data-date="2026-12-21">21<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-22">22<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-23">23<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-24">24<span class="cal-dot"></span></button>
+            <button class="cal-day disabled" type="button" disabled title="휴무">25</button>
+            <button class="cal-day disabled" type="button" disabled title="주말 휴무">26</button>
+
+            <button class="cal-day disabled" type="button" disabled title="주말 휴무">27</button>
+            <button class="cal-day" type="button" data-date="2026-12-28">28<span class="cal-dot"></span></button>
+            <button class="cal-day today selected" type="button" data-date="2026-12-29">29<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-30">30<span class="cal-dot"></span></button>
+            <button class="cal-day" type="button" data-date="2026-12-31">31<span class="cal-dot"></span></button>
+            <span class="cal-day muted" aria-hidden="true">1</span>
+            <span class="cal-day muted" aria-hidden="true">2</span>
+          </div>
+        </div>
+
+        <aside class="card slot-panel" data-zone="3" aria-live="polite">
+          <span class="zone-tag">#3 시간 슬롯 · 예약 확인</span>
+          <span class="eyebrow">Type 9 · 예약 스케줄러</span>
+          <h2 class="slot-title" data-slot-title>12월 29일 (화)</h2>
+
+          <div class="field" style="margin-top:8px;">
+            <label for="resource">자원 선택</label>
+            <select id="resource" data-resource>
+              <option>강의실 A · 3층</option>
+              <option>강의실 B · 3층</option>
+              <option>장비 세트 1 · 대여실</option>
+            </select>
+          </div>
+
+          <div class="slots" data-slots style="margin-top:6px;"></div>
+          <p class="muted" style="margin-top:6px;">취소선 시간은 이미 마감된 슬롯입니다.</p>
+
+          <div class="book-summary" data-book-summary>날짜와 시간을 선택해 주세요.</div>
+          <div class="form-msg" data-book-msg role="status"></div>
+          <button class="btn btn-primary" type="button" data-book-btn style="width:100%;margin-top:12px;" disabled>예약 확정</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 9 · 캘린더 · 예약 · 스케줄러 (S07) · 날짜/슬롯 선택 JS 포함</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

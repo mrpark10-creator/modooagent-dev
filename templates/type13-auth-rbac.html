@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 13 · 회원 · 권한(RBAC) · 로그인 (S13)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav aria-label="타입 메뉴">
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">1 랜딩</a>
+        <a href="type2-sidebar.html">2 문서</a>
+        <a href="type3-canvas.html">3 캔버스</a>
+        <a href="type4-list.html">4 목록</a>
+        <a href="type5-detail.html">5 상세</a>
+        <a href="type6-form.html">6 폼</a>
+        <a href="type7-compare-rfq.html">7 견적</a>
+        <a href="type8-kanban.html">8 칸반</a>
+        <a href="type9-calendar.html">9 캘린더</a>
+        <a href="type10-map-list.html">10 지도</a>
+        <a href="type11-chat-ticket.html">11 AI채팅</a>
+        <a href="type12-pricing-billing.html">12 요금</a>
+        <a href="type13-auth-rbac.html">13 권한</a>
+        <a href="type14-gallery-report.html">14 증빙</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sub-banner" data-zone="1">
+    <div class="container">
+      <span class="zone-tag">#1 안내 헤더</span>
+      <h1>회원 · 권한(RBAC) · 로그인</h1>
+      <p>로그인/회원가입 탭과 역할×메뉴×버튼 권한 매트릭스를 한 페이지에 담았습니다. 매트릭스 셀을 눌러 허용·차단을 전환하고, 역할 칩으로 열을 골라 볼 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="section" data-zone="2">
+    <div class="container">
+      <span class="zone-tag">#2 로그인 · 회원가입 탭 카드</span>
+      <div class="auth-wrap">
+        <div class="card">
+          <div class="tabs" role="tablist" aria-label="로그인 또는 회원가입">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-auth-tab="login">로그인</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-auth-tab="signup">회원가입</button>
+          </div>
+
+          <div class="tab-panel active" data-auth-panel="login" role="tabpanel">
+            <form class="stack-form" data-login-form>
+              <div class="field">
+                <label for="login-email">이메일</label>
+                <input id="login-email" type="email" required placeholder="name@company.co.kr" autocomplete="username" />
+              </div>
+              <div class="field">
+                <label for="login-pw">비밀번호</label>
+                <input id="login-pw" type="password" required placeholder="8자 이상" autocomplete="current-password" />
+              </div>
+              <button class="btn btn-primary" type="submit" style="width:100%;">로그인</button>
+            </form>
+            <p class="muted" style="text-align:center;">또는 간편 로그인</p>
+            <div class="social-row">
+              <button class="btn btn-ghost" type="button" data-social-login="카카오">카카오로 시작하기</button>
+              <button class="btn btn-ghost" type="button" data-social-login="네이버">네이버로 시작하기</button>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-auth-panel="signup" role="tabpanel">
+            <form class="stack-form" data-signup-form>
+              <div class="field">
+                <label for="signup-name">이름 / 담당자</label>
+                <input id="signup-name" type="text" required placeholder="홍길동" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="signup-email">이메일</label>
+                <input id="signup-email" type="email" required placeholder="name@company.co.kr" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label for="signup-pw">비밀번호</label>
+                <input id="signup-pw" type="password" required minlength="8" placeholder="8자 이상" autocomplete="new-password" />
+              </div>
+              <label class="check-line">
+                <input type="checkbox" required />
+                <span>이용약관 및 개인정보 수집·이용에 동의합니다. (필수)</span>
+              </label>
+              <div class="form-msg" data-signup-msg role="status"></div>
+              <button class="btn btn-primary" type="submit" style="width:100%;">가입 신청</button>
+            </form>
+            <p class="muted">파트너·기업 회원은 가입 신청 후 관리자 승인을 거쳐 이용할 수 있습니다. (승인제)</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:56px;">
+        <span class="zone-tag">#3 역할×메뉴×버튼 권한 매트릭스</span>
+        <div class="section-head">
+          <h2 class="section-title">권한 매트릭스 (RBAC)</h2>
+          <p class="section-desc">역할 칩으로 보고 싶은 열을 고르고, 셀(✓/–)을 눌러 허용·차단을 전환해 보세요. 실제 구현에서는 메뉴 숨김과 서버 권한을 같은 값으로 고정합니다.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="역할 열 선택">
+          <button class="chip active" type="button" data-role-filter="all">전체 역할</button>
+          <button class="chip" type="button" data-role-filter="guest">게스트</button>
+          <button class="chip" type="button" data-role-filter="member">일반회원</button>
+          <button class="chip" type="button" data-role-filter="partner">파트너</button>
+          <button class="chip" type="button" data-role-filter="admin">관리자</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="rbac-table" data-rbac-table>
+            <thead>
+              <tr>
+                <th scope="col">메뉴 · 기능</th>
+                <th scope="col" data-col="guest">게스트</th>
+                <th scope="col" data-col="member">일반회원</th>
+                <th scope="col" data-col="partner">파트너</th>
+                <th scope="col" data-col="admin">관리자</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>대시보드 조회</td>
+                <td data-col="guest"><button class="perm" type="button" aria-pressed="false" data-role="게스트" data-menu="대시보드 조회">–</button></td>
+                <td data-col="member"><button class="perm" type="button" aria-pressed="true" data-role="일반회원" data-menu="대시보드 조회">✓</button></td>
+                <td data-col="partner"><button class="perm" type="button" aria-pressed="true" data-role="파트너" data-menu="대시보드 조회">✓</button></td>
+                <td data-col="admin"><button class="perm" type="button" aria-pressed="true" data-role="관리자" data-menu="대시보드 조회">✓</button></td>
+              </tr>
+              <tr>
+                <td>견적 요청 작성</td>
+                <td data-col="guest"><button class="perm" type="button" aria-pressed="false" data-role="게스트" data-menu="견적 요청 작성">–</button></td>
+                <td data-col="member"><button class="perm" type="button" aria-pressed="true" data-role="일반회원" data-menu="견적 요청 작성">✓</button></td>
+                <td data-col="partner"><button class="perm" type="button" aria-pressed="true" data-role="파트너" data-menu="견적 요청 작성">✓</button></td>
+                <td data-col="admin"><button class="perm" type="button" aria-pressed="true" data-role="관리자" data-menu="견적 요청 작성">✓</button></td>
+              </tr>
+              <tr>
+                <td>견적 비교 · 선택</td>
+                <td data-col="guest"><button class="perm" type="button" aria-pressed="false" data-role="게스트" data-menu="견적 비교·선택">–</button></td>
+                <td data-col="member"><button class="perm" type="button" aria-pressed="true" data-role="일반회원" data-menu="견적 비교·선택">✓</button></td>
+                <td data-col="partner"><button class="perm" type="button" aria-pressed="false" data-role="파트너" data-menu="견적 비교·선택">–</button></td>
+                <td data-col="admin"><button class="perm" type="button" aria-pressed="true" data-role="관리자" data-menu="견적 비교·선택">✓</button></td>
+              </tr>
+              <tr>
+                <td>주문 승인</td>
+                <td data-col="guest"><button class="perm" type="button" aria-pressed="false" data-role="게스트" data-menu="주문 승인">–</button></td>
+                <td data-col="member"><button class="perm" type="button" aria-pressed="false" data-role="일반회원" data-menu="주문 승인">–</button></td>
+                <td data-col="partner"><button class="perm" type="button" aria-pressed="true" data-role="파트너" data-menu="주문 승인">✓</button></td>
+                <td data-col="admin"><button class="perm" type="button" aria-pressed="true" data-role="관리자" data-menu="주문 승인">✓</button></td>
+              </tr>
+              <tr>
+                <td>정산 조회</td>
+                <td data-col="guest"><button class="perm" type="button" aria-pressed="false" data-role="게스트" data-menu="정산 조회">–</button></td>
+                <td data-col="member"><button class="perm" type="button" aria-pressed="false" data-role="일반회원" data-menu="정산 조회">–</button></td>
+                <td data-col="partner"><button class="perm" type="button" aria-pressed="true" data-role="파트너" data-menu="정산 조회">✓</button></td>
+                <td data-col="admin"><button class="perm" type="button" aria-pressed="true" data-role="관리자" data-menu="정산 조회">✓</button></td>
+              </tr>
+              <tr>
+                <td>회원 관리</td>
+                <td data-col="guest"><button class="perm" type="button" aria-pressed="false" data-role="게스트" data-menu="회원 관리">–</button></td>
+                <td data-col="member"><button class="perm" type="button" aria-pressed="false" data-role="일반회원" data-menu="회원 관리">–</button></td>
+                <td data-col="partner"><button class="perm" type="button" aria-pressed="false" data-role="파트너" data-menu="회원 관리">–</button></td>
+                <td data-col="admin"><button class="perm" type="button" aria-pressed="true" data-role="관리자" data-menu="회원 관리">✓</button></td>
+              </tr>
+              <tr>
+                <td>시스템 설정</td>
+                <td data-col="guest"><button class="perm" type="button" aria-pressed="false" data-role="게스트" data-menu="시스템 설정">–</button></td>
+                <td data-col="member"><button class="perm" type="button" aria-pressed="false" data-role="일반회원" data-menu="시스템 설정">–</button></td>
+                <td data-col="partner"><button class="perm" type="button" aria-pressed="false" data-role="파트너" data-menu="시스템 설정">–</button></td>
+                <td data-col="admin"><button class="perm" type="button" aria-pressed="true" data-role="관리자" data-menu="시스템 설정">✓</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 13 · 회원 · 권한(RBAC) · 로그인 (S13) · 탭/권한 셀 토글 JS 포함</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
