@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>홈페이지 표준 타입 템플릿 카탈로그 (v1)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">L</span>
+        <span>표준 템플릿</span>
+      </a>
+      <nav class="nav" data-nav aria-label="주 메뉴">
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">Type 1 랜딩</a>
+        <a href="type2-sidebar.html">Type 2 문서</a>
+        <a href="type3-canvas.html">Type 3 캔버스</a>
+        <a href="type4-list.html">Type 4 목록</a>
+        <a href="type5-detail.html">Type 5 상세</a>
+        <a href="type6-form.html">Type 6 문의</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">HTML · CSS · JavaScript 표준 세트</span>
+      <h1>메뉴 <code>[L] [1]~[8]</code>에 바로 끼워 쓰는<br />홈페이지 표준 타입 6종</h1>
+      <p>스케치해 주신 핵심 3종(Type 1~3)에 하위 페이지 표준 3종(목록·상세·문의 폼)을 더해, 프로젝트마다 레이아웃을 새로 짜지 않고 <strong>내용만 교체</strong>해 조립할 수 있게 정리했습니다. 상단 <strong>영역 보기</strong>를 누르면 <code>#1 · #2 · #3</code> 구획이 표시됩니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="type1-landing.html">Type 1 랜딩 열기</a>
+        <a class="btn btn-ghost" href="type2-sidebar.html">Type 2 문서형 열기</a>
+        <a class="btn btn-ghost" href="type3-canvas.html">Type 3 캔버스 열기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">표준 페이지 타입 6종</h2>
+        <p class="section-desc">모든 파일은 외부 프레임워크 없이 순수 HTML · CSS · JS로 동작하며 모바일 가독성 하한(16px / 줄간격 1.68+)을 적용했습니다.</p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card" href="type1-landing.html">
+          <div class="wf">
+            <div class="wf-box wf-brand" style="height:36px;">#1 히어로 · 배너</div>
+            <div class="wf-box" style="flex:1;">#2 본문 단일 섹션</div>
+          </div>
+          <h3>Type 1 · 단일 컬럼 (랜딩)</h3>
+          <p>첫 화면 히어로(#1) + 핵심 가치·특징·CTA 본문(#2). 메인 랜딩·회사/서비스 소개용.</p>
+        </a>
+
+        <a class="card" href="type2-sidebar.html">
+          <div class="wf">
+            <div class="wf-box wf-navy" style="height:28px;">#1 상단 배너</div>
+            <div class="wf-row">
+              <div class="wf-box wf-brand" style="width:32%;">#3 사이드</div>
+              <div class="wf-box" style="flex:1;">#2 메인 콘텐츠</div>
+            </div>
+          </div>
+          <h3>Type 2 · 사이드바 2단 (문서)</h3>
+          <p>상단 배너(#1) + 좌측 목차(#3) + 우측 본문(#2). 매뉴얼·SOP·가이드·제품 카탈로그용.</p>
+        </a>
+
+        <a class="card" href="type3-canvas.html">
+          <div class="wf">
+            <div class="wf-box wf-navy" style="height:22px;">슬림 툴바</div>
+            <div class="wf-box wf-brand" style="flex:1;">풀와이드 작업 캔버스</div>
+          </div>
+          <h3>Type 3 · 풀 캔버스 (도구)</h3>
+          <p>얇은 툴바 + 넓은 작업 공간. 대시보드·견적 계산기·비교표·갤러리·지도용.</p>
+        </a>
+
+        <a class="card" href="type4-list.html">
+          <div class="wf">
+            <div class="wf-box wf-brand" style="height:22px;">필터 탭</div>
+            <div class="wf-row">
+              <div class="wf-box" style="flex:1;">카드</div>
+              <div class="wf-box" style="flex:1;">카드</div>
+              <div class="wf-box" style="flex:1;">카드</div>
+            </div>
+          </div>
+          <h3>Type 4 · 목록 · 카드 그리드</h3>
+          <p>카테고리 필터 JS 포함. 사례·포트폴리오·공지사항·뉴스·제품 목록용.</p>
+        </a>
+
+        <a class="card" href="type5-detail.html">
+          <div class="wf">
+            <div class="wf-box wf-navy" style="height:24px;">제목 · 메타 정보</div>
+            <div class="wf-box" style="flex:1;">가독성 중심 본문 · FAQ</div>
+          </div>
+          <h3>Type 5 · 상세 · 아티클 · FAQ</h3>
+          <p>폭 820px 읽기 최적화 본문 + 아코디언 FAQ. 게시글 상세·케이스 스터디·약관용.</p>
+        </a>
+
+        <a class="card" href="type6-form.html">
+          <div class="wf">
+            <div class="wf-box wf-navy" style="height:24px;">안내 헤더</div>
+            <div class="wf-box wf-brand" style="flex:1;">입력 폼 · 검증 · 완료</div>
+          </div>
+          <h3>Type 6 · 문의 · 신청 폼</h3>
+          <p>필수값 검증 및 완료 안내 JS 포함. 상담 신청·RFQ 견적 요청·뉴스레터용.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">상단 메뉴 <code>[L] [1]~[8]</code> 매핑 예시</h2>
+        <p class="section-desc">실제 B2B 홈페이지(예: FlowPDM / 모두에이전트)를 기준으로 메뉴 슬롯별 권장 타입을 매칭했습니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>슬롯</th>
+              <th>메뉴 예시</th>
+              <th>권장 타입</th>
+              <th>파일</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>[L]</strong></td><td>로고 (홈)</td><td>Type 1 · 단일 컬럼</td><td><code>type1-landing.html</code></td></tr>
+            <tr><td><strong>[1]</strong></td><td>회사 소개</td><td>Type 1 · 단일 컬럼</td><td><code>type1-landing.html</code></td></tr>
+            <tr><td><strong>[2]</strong></td><td>솔루션 / 서비스</td><td>Type 2 · 사이드바 2단</td><td><code>type2-sidebar.html</code></td></tr>
+            <tr><td><strong>[3]</strong></td><td>이용 가이드 / SOP</td><td>Type 2 · 사이드바 2단</td><td><code>type2-sidebar.html</code></td></tr>
+            <tr><td><strong>[4]</strong></td><td>데모 / 견적 진단</td><td>Type 3 · 풀 캔버스</td><td><code>type3-canvas.html</code></td></tr>
+            <tr><td><strong>[5]</strong></td><td>도입 사례</td><td>Type 4 · 목록 그리드</td><td><code>type4-list.html</code></td></tr>
+            <tr><td><strong>[6]</strong></td><td>소식 / 공지</td><td>Type 4 → Type 5 상세</td><td><code>type4-list.html</code></td></tr>
+            <tr><td><strong>[7]</strong></td><td>자주 묻는 질문</td><td>Type 5 · 아코디언</td><td><code>type5-detail.html</code></td></tr>
+            <tr><td><strong>[8]</strong></td><td>도입 문의</td><td>Type 6 · 신청 폼</td><td><code>type6-form.html</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>표준 홈페이지 타입 템플릿 v1.0 · 순수 HTML / CSS / JS</span>
+      <span>기준: standards/웹디자인_색상_폰트_표준템플릿.md</span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

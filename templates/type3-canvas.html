@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 3 · 풀 캔버스 (도구·대시보드)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav>
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">Type 1 랜딩</a>
+        <a href="type2-sidebar.html">Type 2 문서</a>
+        <a href="type3-canvas.html">Type 3 캔버스</a>
+        <a href="type4-list.html">Type 4 목록</a>
+        <a href="type5-detail.html">Type 5 상세</a>
+        <a href="type6-form.html">Type 6 문의</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="canvas-shell">
+    <!-- 슬림 툴바 -->
+    <div class="canvas-toolbar" data-zone="1">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="zone-tag" style="margin:0;">슬림 툴바</span>
+        <strong style="font-size:1.0625rem;color:var(--c4-title);">데모 / 대시보드 작업 공간</strong>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" type="button" onclick="alert('데모 내보내기 자리입니다.')">CSV 내보내기</button>
+        <button class="btn btn-primary btn-sm" type="button" onclick="alert('데모 실행 버튼 자리입니다.')">실행</button>
+      </div>
+    </div>
+
+    <!-- 풀와이드 캔버스 -->
+    <div class="canvas-body" data-zone="2">
+      <div class="canvas-frame">
+        <span class="zone-tag">풀와이드 메인 캔버스</span>
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="card" style="box-shadow:none;background:var(--c5-alt);"><p style="font-size:0.875rem;color:var(--c4-muted);">지표 1</p><strong style="font-size:1.5rem;color:var(--c4-title);">128건</strong></div>
+          <div class="card" style="box-shadow:none;background:var(--c5-alt);"><p style="font-size:0.875rem;color:var(--c4-muted);">지표 2</p><strong style="font-size:1.5rem;color:var(--c1-brand);">94.2%</strong></div>
+          <div class="card" style="box-shadow:none;background:var(--c5-alt);"><p style="font-size:0.875rem;color:var(--c4-muted);">지표 3</p><strong style="font-size:1.5rem;color:var(--c3-mint);">정상</strong></div>
+          <div class="card" style="box-shadow:none;background:var(--c5-alt);"><p style="font-size:0.875rem;color:var(--c4-muted);">지표 4</p><strong style="font-size:1.5rem;color:var(--c4-title);">12분</strong></div>
+        </div>
+        <div style="border:2px dashed var(--c5-border);border-radius:10px;min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;color:var(--c4-muted);">
+          <div>
+            <strong style="display:block;font-size:1.125rem;color:var(--c4-title);margin-bottom:6px;">넓은 작업 영역 (표 · 차트 · 지도 · 견적 계산기 · 갤러리)</strong>
+            스케치의 Type 3처럼 장식과 여백을 줄이고 화면 전체를 작업 데이터에 할당한 타입입니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

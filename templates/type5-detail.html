@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 5 · 상세 · 아티클 · FAQ</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav>
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">Type 1 랜딩</a>
+        <a href="type2-sidebar.html">Type 2 문서</a>
+        <a href="type3-canvas.html">Type 3 캔버스</a>
+        <a href="type4-list.html">Type 4 목록</a>
+        <a href="type5-detail.html">Type 5 상세</a>
+        <a href="type6-form.html">Type 6 문의</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap" data-zone="2">
+    <span class="zone-tag">#2 읽기 최적화 본문 (최대 폭 820px)</span>
+    <div class="article-meta">
+      <span>도입 사례</span>
+      <span>·</span>
+      <span>2026-12-29</span>
+      <span>·</span>
+      <span>읽기 시간 약 3분</span>
+    </div>
+    <h1 style="font-size:var(--f2);margin-bottom:20px;">제조 설비 이력 관리 자동화 사례</h1>
+
+    <div class="article-body">
+      <p><strong>요약:</strong> 공지사항, 사례 상세, 보도자료, 이용약관처럼 글을 끝까지 읽어야 하는 페이지에 맞춘 폭 820px 단일 컬럼 레이아웃입니다.</p>
+      <p>한 줄 글자 수가 너무 길면 시선이 흔들리고, 너무 좁으면 문장이 자주 끊깁니다. 16px 기준 본문에 줄간격 1.82(`--l3`)를 적용해 모바일과 PC 모두 편안하게 읽힙니다.</p>
+
+      <h2 style="font-size:var(--f3);margin-top:8px;">자주 묻는 질문 (FAQ 아코디언 예시)</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="faq-item open">
+          <button class="faq-q" type="button"><span>별도 프레임워크 없이 수정할 수 있나요?</span><span>+</span></button>
+          <div class="faq-a">네. <code>tokens.css</code>의 색상·폰트 변수만 바꾸면 6개 표준 페이지 전체에 한 번에 적용됩니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span>메뉴 개수를 줄이거나 늘려도 되나요?</span><span>+</span></button>
+          <div class="faq-a">네. 상단 헤더는 <code>[L] + 1~8개</code> 슬롯을 기준으로 유연하게 배치되도록 설계했습니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap;">
+      <a class="btn btn-ghost" href="type4-list.html">← 목록으로 돌아가기</a>
+      <a class="btn btn-primary" href="type6-form.html">도입 문의하기</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 5 · 상세 · 아티클 · FAQ 아코디언</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Type 2 · 사이드바 2단 (문서·가이드)</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">L</span><span>표준 템플릿</span></a>
+      <nav class="nav" data-nav>
+        <a href="index.html">전체</a>
+        <a href="type1-landing.html">Type 1 랜딩</a>
+        <a href="type2-sidebar.html">Type 2 문서</a>
+        <a href="type3-canvas.html">Type 3 캔버스</a>
+        <a href="type4-list.html">Type 4 목록</a>
+        <a href="type5-detail.html">Type 5 상세</a>
+        <a href="type6-form.html">Type 6 문의</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-zone-toggle>영역 보기</button>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- #1 상단 배너 -->
+  <section class="sub-banner" data-zone="1">
+    <div class="container">
+      <span class="zone-tag">#1 상단 배너</span>
+      <h1>서비스 가이드 · 매뉴얼</h1>
+      <p>제품 소개, SOP 문서, 개발자 가이드, 규정집처럼 목차 이동이 잦은 하위 페이지용 표준 2단 구조입니다.</p>
+    </div>
+  </section>
+
+  <div class="container layout-sidebar">
+    <!-- #3 좌측 사이드바 -->
+    <aside class="sidebar" data-zone="3">
+      <span class="zone-tag">#3 사이드 목차</span>
+      <div class="sidebar-title">문서 목차</div>
+      <a class="active" href="#overview">1. 개요</a>
+      <a href="#features">2. 주요 기능</a>
+      <a href="#process">3. 도입 절차</a>
+      <a href="#specs">4. 사양 요약</a>
+    </aside>
+
+    <!-- #2 우측 메인 콘텐츠 -->
+    <main class="main-article" data-zone="2">
+      <span class="zone-tag">#2 메인 콘텐츠</span>
+      <article class="card" id="overview">
+        <h3>1. 개요</h3>
+        <p>스케치의 Type 2(#1 상단, #2 메인, #3 측면 바)를 그대로 구현했습니다. 데스크톱에서는 목차가 스크롤을 따라 고정(sticky)되고, 모바일에서는 자연스럽게 상단으로 내려옵니다.</p>
+      </article>
+      <article class="card" id="features">
+        <h3>2. 주요 기능</h3>
+        <p>긴 설명을 한 덩어리로 쓰지 않고 카드와 표로 끊어 배치해 빠르게 훑어볼 수 있게 설계합니다.</p>
+      </article>
+      <article class="card" id="process">
+        <h3>3. 도입 절차</h3>
+        <div class="grid-3" style="margin-top:12px;">
+          <div style="padding:16px;background:var(--c5-alt);border-radius:8px;"><strong>1단계</strong><br />요구사항 확정</div>
+          <div style="padding:16px;background:var(--c5-alt);border-radius:8px;"><strong>2단계</strong><br />템플릿 조립</div>
+          <div style="padding:16px;background:var(--c5-alt);border-radius:8px;"><strong>3단계</strong><br />검수·배포</div>
+        </div>
+      </article>
+      <article class="card" id="specs">
+        <h3>4. 사양 요약</h3>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead><tr><th>항목</th><th>기준값</th></tr></thead>
+            <tbody>
+              <tr><td>사이드바 폭</td><td>260px (960px 이하 상단 배치)</td></tr>
+              <tr><td>본문 크기 / 줄간격</td><td>16px / 1.68</td></tr>
+              <tr><td>외부 의존성</td><td>없음 (순수 HTML · CSS · JS)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Type 2 · 사이드바 2단 (#1 배너 + #3 목차 + #2 본문)</span>
+      <a href="index.html">← 전체 카탈로그</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
