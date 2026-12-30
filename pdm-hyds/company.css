@@ -2,106 +2,94 @@
    모두에이전트 회사 소개 (/pdm-hyds/ — 메인 Default 페이지)
    b2b_landing_v1 동반 페이지 · 토큰은 styles.css(theme.css) 상속
    딥 네이비 · 스틸 블루 · 화이트 고대비
-   round-12: GLOBAL INDUSTRIAL SOLUTION ~ 4열 키워드 스트립까지
-             노트북 1화면(1440×900 · 1366×768) 안에 잘림 없이 들어오도록 압축
-   round-13: SF 배너 축소(1440 292px · 1366/1280 252px) + 모두에이전트 소개 밴드 확대
-             (h2 48px · 본문 22px/1.9 — 밴드 높이 > 배너 높이)
-   round-14: 4열 키워드 스트립 · 밴드 상단 그라데이션 액센트 바 삭제 ·
-             섹션 제목에 번호 배지(01 GLOBAL INDUSTRIAL SOLUTION / 02 ABOUT MODOOAGENT) 통일
+   round-12: 회사 소개를 메인 Default(/)로, 솔루션 랜딩은 /solution/
+   round-13: SF 배너 축소 + 모두에이전트 소개 밴드 확대
+   round-14: 4열 키워드 스트립 · 밴드 상단 액센트 바 삭제 · 번호 배지 통일
+   round-15: 심플한 2단 — ① 상단 다크 네이비 풀와이드 배너 ② 흰 배경 모두에이전트 소개 좌/우 2단
+             · 별도 헤드라인 블록(01 GLOBAL INDUSTRIAL SOLUTION + h1) 삭제
+             · 화면 번호는 `01 ABOUT MODOOAGENT` 하나만 · 페이지 배경 전체 #FFFFFF
+             · 헤더 + 배너 + 소개 전체가 노트북 1화면(1440×900 · 1366×768) 안에
    ========================================================= */
 
-.co-page { background: #fff; }
-
-/* ---------- 상단 타이틀 ---------- */
-.co-hero { background: #fff; padding: 18px 0 8px; }
-.co-eyebrow {
-  display: flex; align-items: center; gap: 9px;
-  margin: 0 0 6px;
-  font-size: 14px; font-weight: 800; letter-spacing: .13em;
-  color: var(--accent);
-}
-.co-eyebrow .eyebrow-num { flex: 0 0 auto; margin-right: 1px; }
-.co-hero h1 {
-  font-size: clamp(28px, 3.1vw, 44px);
-  line-height: 1.16; letter-spacing: -.035em; font-weight: 800;
-  color: var(--navy);
-}
-@media (min-width: 761px) {
-  .co-hero h1 { white-space: nowrap; }
+html, body.co-page { background: #FFFFFF; }
+.co-page main {
+  background: #FFFFFF;
+  display: flex; flex-direction: column;
+  min-height: calc(100svh - var(--header-h) - 1px);
 }
 
-/* ---------- 와이드 배너 (Connected Engineering Data Platform · SF 홀로그램) ---------- */
-.co-banner-sec { background: #fff; padding: 4px 0 0; }
-.co-banner {
+/* ---------- ① 상단 풀와이드 다크 네이비 배너 (Connected Engineering Data Platform) ---------- */
+.co-banner-sec {
   position: relative; overflow: hidden; isolation: isolate;
-  display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
-  gap: 30px; align-items: center;
-  padding: 20px 44px 18px;
-  min-height: 292px;
-  border-radius: 10px;
-  border: 1px solid rgba(56, 189, 248, .26);
+  flex: 0 0 auto;
+  display: flex; align-items: stretch;
+  min-height: clamp(360px, 45vh, 470px);
   background: linear-gradient(120deg, #040b18 0%, #07182f 46%, #0a1d3a 100%);
   color: #fff;
-  box-shadow: 0 24px 50px -26px rgba(4, 16, 40, .6);
 }
-/* SF 홀로그램 배경 아트 (텍스트 없음) — 우측 배치 + 좌측 페이드 마스크
-   height 100% · width auto → 박스 비율 = 이미지 비율(1344×756 = 1.78) → 위아래 잘림 0
-   (배너를 420px로 줄여도 기어·에너지 플랫폼이 전체 노출된다) */
+/* SF 홀로그램 아트(텍스트 없음) — 우측 배치 + 좌측 페이드 마스크
+   height 100% · width auto → 이미지 원본 비율(1344×756) 그대로, 위아래 잘림 0 */
 .co-banner-bg {
   position: absolute; top: 0; right: 0; z-index: 0;
-  height: 100%; width: auto; max-width: 72%;
-  object-fit: cover; object-position: 50% 50%;
+  height: 100%; width: auto; max-width: none;
+  object-fit: contain; object-position: 100% 50%;
   pointer-events: none; user-select: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .7) 16%, #000 36%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .7) 16%, #000 36%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .72) 14%, #000 34%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, .72) 14%, #000 34%);
 }
-/* 좌측 텍스트 가독성용 스크림 + 미세 도트 */
-.co-banner::before {
+/* 좌측 텍스트 가독성용 스크림 */
+.co-banner-sec::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(4, 11, 24, .97) 0%, rgba(4, 11, 24, .86) 30%, rgba(4, 11, 24, .3) 54%, transparent 72%),
-    radial-gradient(rgba(125, 211, 252, .16) 1px, transparent 1.5px);
-  background-size: auto, 22px 22px;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 70%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 70%);
+  background: linear-gradient(90deg, rgba(4, 11, 24, .97) 0%, rgba(4, 11, 24, .9) 30%, rgba(4, 11, 24, .42) 54%, rgba(4, 11, 24, 0) 74%);
 }
-.co-banner-copy, .co-banner-visual { position: relative; z-index: 2; }
+/* 미세 도트(네트워크) 패턴 — 배너 전체에 은은하게 */
+.co-banner-sec::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(rgba(125, 211, 252, .17) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 26%, #000 60%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 26%, #000 60%);
+}
 
-.co-banner-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.co-banner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: minmax(0, 1fr) 574px;
+  align-items: stretch; column-gap: 44px;
+  padding-top: 44px; padding-bottom: 44px;
+  width: 100%;
+}
+.co-banner-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-width: 0; }
 .co-banner-bar {
-  display: block; width: 42px; height: 3px; border-radius: 2px; margin-bottom: 12px;
+  display: block; width: 46px; height: 3px; border-radius: 2px; margin-bottom: 16px;
   background: linear-gradient(90deg, #38BDF8, #60A5FA, #38BDF8);
   box-shadow: 0 0 14px rgba(56, 189, 248, .85);
 }
 .co-banner-title {
-  font-size: clamp(22px, 2.08vw, 30px);
-  line-height: 1.14; letter-spacing: -.02em; font-weight: 800; color: #fff;
+  font-size: clamp(24px, 2.8vw, 40px);
+  line-height: 1.16; letter-spacing: -.02em; font-weight: 800; color: #fff;
   text-shadow: 0 2px 18px rgba(2, 10, 28, .6);
 }
 .co-banner-sub {
-  margin-top: 10px; max-width: 420px;
-  font-size: 16px; line-height: 1.55; color: #C9D9EF;
+  margin-top: 14px; max-width: 440px;
+  font-size: 17px; line-height: 1.65; color: #C9D9EF;
 }
 
-/* 배너 그래픽: CAD ↔ PDM ↔ AI ↔ ERP 글래스모피즘 글로우 노드
-   위쪽에 3D 기어가 온전히 드러나고, 노드는 아래 에너지 플랫폼 위에 놓이도록 하단 정렬 */
-.co-banner-visual {
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  align-self: stretch; padding-bottom: 2px;
-}
+/* 배너 그래픽: CAD ↔ PDM ↔ AI ↔ ERP 글래스모피즘 글로우 노드 — 배너 하단(플랫폼 위)에 정렬 */
+.co-banner-visual { display: flex; align-self: stretch; align-items: flex-end; justify-content: flex-end; }
 .co-diagram {
   position: relative; z-index: 2;
-  width: 100%; display: flex; align-items: stretch; justify-content: center;
+  width: 100%;
+  display: flex; align-items: stretch; justify-content: flex-end;
 }
 .co-diagram-glow {
-  position: absolute; z-index: 1; inset: -16px -12px -8px;
+  position: absolute; z-index: 1; inset: -18px -14px -10px;
   border-radius: 20px; pointer-events: none;
   background: radial-gradient(62% 78% at 50% 55%, rgba(4, 14, 34, .84) 0%, rgba(4, 14, 34, .52) 54%, rgba(4, 14, 34, 0) 84%);
 }
 .co-node {
   flex: 1 1 0; min-width: 0; max-width: 124px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  padding: 9px 6px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  padding: 11px 6px 10px;
   border: 1px solid rgba(125, 211, 252, .78);
   border-radius: 10px;
   background: linear-gradient(180deg, rgba(14, 48, 92, .74), rgba(6, 24, 54, .74));
@@ -113,31 +101,36 @@
     0 12px 26px rgba(2, 12, 36, .5),
     inset 0 1px 0 rgba(255, 255, 255, .28);
 }
-.co-node svg { width: 21px; height: 21px; display: block; color: #A5E6FF; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .9)); }
+.co-node svg { width: 24px; height: 24px; display: block; color: #A5E6FF; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .9)); }
 .co-node-label {
-  font-size: 17px; font-weight: 800; letter-spacing: .03em;
+  font-size: 18px; font-weight: 800; letter-spacing: .03em;
   line-height: 1.2; color: #fff; text-shadow: 0 0 12px rgba(56, 189, 248, .7);
 }
 .co-node-sub {
-  font-size: 13px; font-weight: 600; line-height: 1.3;
+  font-size: 13.5px; font-weight: 600; line-height: 1.3;
   color: #B6DDF8; white-space: nowrap;
 }
 .co-link {
-  flex: 0 0 24px; display: flex; align-items: center; justify-content: center;
+  flex: 0 0 26px; display: flex; align-items: center; justify-content: center;
   color: #7DE3FF; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .95));
 }
 .co-link svg { width: 20px; height: 11px; display: block; }
 
-/* ---------- 회사 소개 — 페이지 중심 하이라이트 밴드 ---------- */
+/* ---------- ② 모두에이전트 소개 — 흰 배경 좌/우 2단 ---------- */
 .co-intro {
-  position: relative;
-  margin-top: 16px;
-  padding: 72px 0 68px;
-  background: linear-gradient(180deg, #EDF3FB 0%, #F6F9FD 100%);
-  border-top: 1px solid #D7E4F4;
-  border-bottom: 1px solid #DDE8F5;
+  flex: 1 1 auto;
+  display: flex; align-items: center;
+  background: #FFFFFF;
+  padding: 40px 0 48px;
 }
-.co-intro-title .co-eyebrow { margin-bottom: 12px; }
+.co-intro-inner { width: 100%; }
+.co-eyebrow {
+  display: flex; align-items: center; gap: 9px;
+  margin: 0 0 12px;
+  font-size: 14px; font-weight: 800; letter-spacing: .13em;
+  color: var(--accent);
+}
+.co-eyebrow .eyebrow-num { flex: 0 0 auto; margin-right: 1px; }
 .co-intro-grid {
   display: grid; grid-template-columns: 328px minmax(0, 1fr);
   gap: 24px 26px; align-items: start;
@@ -159,18 +152,27 @@
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 1080px) {
-  .co-hero { padding: 20px 0 10px; }
-  .co-banner { grid-template-columns: 1fr; gap: 20px; padding: 26px 24px 22px; min-height: 0; }
-  .co-banner-bg { width: 100%; height: 100%; max-width: none; opacity: .5; object-position: 72% 40%; }
-  .co-banner::before {
-    background: linear-gradient(180deg, rgba(4, 11, 24, .82) 0%, rgba(4, 11, 24, .5) 55%, rgba(4, 11, 24, .78) 100%);
+  .co-intro-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 24px 40px; }
+  .co-intro-body > p { font-size: 16.5px; line-height: 1.8; }
+  .co-intro-sub { font-size: 16.5px; }
+}
+
+/* 좁은 데스크톱(≤980) · 태블릿: 배너 1단(카피 위 → 노드 아래) */
+@media (max-width: 980px) {
+  .co-banner-sec { align-items: center; }
+  .co-banner { grid-template-columns: 1fr; column-gap: 0; row-gap: 28px; padding-top: 36px; padding-bottom: 34px; }
+  .co-banner-visual { align-self: auto; justify-content: flex-start; }
+  .co-diagram { justify-content: flex-start; }
+  .co-banner-bg {
+    width: 100%; height: 100%; max-width: none; opacity: .45;
+    object-fit: cover; object-position: 72% 42%;
     -webkit-mask-image: none; mask-image: none;
   }
-  .co-banner-visual { align-self: auto; justify-content: center; padding-bottom: 0; padding-top: 4px; }
+  .co-banner-sec::before {
+    background: linear-gradient(180deg, rgba(4, 11, 24, .88) 0%, rgba(4, 11, 24, .55) 52%, rgba(4, 11, 24, .84) 100%);
+  }
+  .co-banner-sec::after { -webkit-mask-image: none; mask-image: none; }
   .co-banner-sub { max-width: 560px; }
-  .co-intro { padding: 44px 0 46px; }
-  .co-intro-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 24px 40px; }
-  .co-intro-body > p { font-size: 16.5px; }
 }
 
 @media (max-width: 900px) {
@@ -178,20 +180,17 @@
 }
 
 @media (max-width: 760px) {
-  .co-hero { padding: 22px 0 10px; }
-  .co-banner { padding: 24px 18px 22px; gap: 20px; border-radius: 6px; }
+  .co-banner { padding-top: 30px; padding-bottom: 28px; row-gap: 22px; }
   .co-banner-sub { font-size: 16px; }
   .co-banner-bar { margin-bottom: 12px; }
-  .co-banner-visual { padding-top: 8px; padding-bottom: 2px; }
-  .co-intro { margin-top: 18px; padding: 36px 0 40px; }
+  .co-intro { padding: 34px 0 38px; }
   .co-intro-title h2 { font-size: 32px; }
   .co-intro-sub { margin-top: 8px; font-size: 17px; }
   .co-intro-body > p { font-size: 17.5px; line-height: 1.8; }
 }
 
 @media (max-width: 560px) {
-  .co-eyebrow { font-size: 13px; letter-spacing: .08em; margin-bottom: 6px; }
-  .co-hero h1 { font-size: 27px; line-height: 1.22; }
+  .co-eyebrow { font-size: 13px; letter-spacing: .08em; margin-bottom: 8px; }
   .co-banner-title { font-size: 24px; }
   .co-node { padding: 9px 3px 8px; gap: 2px; }
   .co-node svg { width: 21px; height: 21px; }
@@ -199,30 +198,26 @@
   .co-node-sub { display: none; }
   .co-link { flex-basis: 14px; }
   .co-link svg { width: 14px; height: 12px; }
-  .co-diagram-glow { inset: -16px -8px; }
+  .co-diagram-glow { inset: -14px -8px; }
 }
 
-/* 낮은 노트북(1366×768 · 1280×800) — 타이틀+배너+소개+4열 스트립까지 1화면 안에 */
+/* 낮은 노트북(1366×768 · 1280×800): 타이틀 폰트를 줄여 배너·소개가 1화면에 */
 @media (min-width: 901px) and (max-height: 820px) {
-  .co-hero { padding: 10px 0 4px; }
-  .co-eyebrow { font-size: 13px; margin-bottom: 4px; }
-  .co-hero h1 { font-size: 34px; }
-  .co-banner-sec { padding-top: 2px; }
-  .co-banner { padding: 14px 34px 12px; gap: 26px; min-height: 252px; }
-  .co-banner-bar { margin-bottom: 10px; }
-  .co-banner-title { font-size: 26px; }
-  .co-banner-sub { margin-top: 8px; font-size: 16px; line-height: 1.55; }
-  .co-banner-visual { padding-bottom: 2px; }
-  .co-node { padding: 8px 6px 7px; gap: 2px; }
-  .co-node svg { width: 20px; height: 20px; }
-  .co-node-label { font-size: 16.5px; }
-  .co-node-sub { font-size: 12.5px; }
-  .co-link { flex-basis: 20px; }
-  .co-link svg { width: 16px; height: 10px; }
-  .co-diagram-glow { inset: -14px -10px -8px; }
-  .co-intro { margin-top: 12px; padding: 62px 0 60px; }
+  .co-banner-sec { min-height: clamp(320px, 45vh, 400px); }
+  .co-banner { padding-top: 32px; padding-bottom: 32px; }
+  .co-banner-bar { margin-bottom: 12px; }
+  .co-banner-title { font-size: 34px; }
+  .co-banner-sub { margin-top: 10px; font-size: 16px; line-height: 1.6; }
+  .co-intro { padding: 28px 0 34px; }
   .co-intro-grid { grid-template-columns: 300px minmax(0, 1fr); gap: 20px 26px; }
   .co-intro-title h2 { font-size: 40px; }
   .co-intro-sub { margin-top: 10px; font-size: 16.5px; }
   .co-intro-body > p { font-size: 20px; line-height: 1.85; }
+}
+
+/* 좁은 데스크톱(981~1120): 우측 노드 열을 줄여 카피와 한 줄에 나란히 */
+@media (min-width: 981px) and (max-width: 1120px) {
+  .co-banner { grid-template-columns: minmax(0, 1fr) 500px; column-gap: 32px; }
+  .co-banner-title { font-size: 32px; }
+  .co-banner-sub { font-size: 16px; max-width: 400px; }
 }
