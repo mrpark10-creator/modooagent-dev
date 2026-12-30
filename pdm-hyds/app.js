@@ -58,6 +58,11 @@
 
   /* ---------- 3. 스크롤 스파이 (현재 섹션 표시) ---------- */
   var navLinks = $$('#mainNav a[data-nav]');
+  var navAll = $$('#mainNav a');
+  function clearNavActive() {
+    navAll.forEach(function (a) { a.classList.remove('is-active'); });
+  }
+  var firstSpyEl = null;
   if ('IntersectionObserver' in window && navLinks.length) {
     var linkById = {};
     navLinks.forEach(function (a) {
@@ -69,7 +74,7 @@
         if (!entry.isIntersecting) return;
         var link = linkById[entry.target.id];
         if (!link) return;
-        navLinks.forEach(function (a) { a.classList.remove('is-active'); });
+        clearNavActive();
         link.classList.add('is-active');
       });
     }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
@@ -77,6 +82,25 @@
       var section = doc.getElementById(id);
       if (section) spy.observe(section);
     });
+    var firstId = (navLinks[0].getAttribute('href') || '').replace('#', '');
+    if (firstId) firstSpyEl = doc.getElementById(firstId);
+  }
+
+  // 이 페이지 자체를 가리키는 메뉴(href="./" — 회사 소개 · 솔루션 소개)는
+  // 히어로~첫 스파이 섹션 위 구간에서 활성으로 둔다. (섹션 스파이가 아니라 페이지 기준)
+  var selfLink = navAll.filter(function (a) {
+    return (a.getAttribute('href') || '') === './' && !a.hasAttribute('data-nav');
+  })[0] || null;
+  if (selfLink && navLinks.length) {
+    var syncSelfActive = function () {
+      var vh = window.innerHeight || 0;
+      var top = firstSpyEl ? firstSpyEl.getBoundingClientRect().top : Infinity;
+      if (top <= vh * 0.55) return;   // 아래 섹션 구간은 IntersectionObserver가 표시
+      clearNavActive();
+      selfLink.classList.add('is-active');
+    };
+    window.addEventListener('scroll', syncSelfActive, { passive: true });
+    syncSelfActive();
   }
 
   /* ---------- 4. 핵심 기능 탭 ---------- */
