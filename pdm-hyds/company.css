@@ -87,12 +87,13 @@ html, body.co-page { background: #FFFFFF; }
   background: radial-gradient(62% 78% at 50% 55%, rgba(4, 14, 34, .84) 0%, rgba(4, 14, 34, .52) 54%, rgba(4, 14, 34, 0) 84%);
 }
 .co-node {
+  position: relative; z-index: 2; /* round-15b: 어두운 라디얼 글로우(z-index:1) 위에 올려 4노드 밝기 통일 */
   flex: 1 1 0; min-width: 0; max-width: 124px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   padding: 11px 6px 10px;
   border: 1px solid rgba(125, 211, 252, .78);
   border-radius: 10px;
-  background: linear-gradient(180deg, rgba(14, 48, 92, .74), rgba(6, 24, 54, .74));
+  background: linear-gradient(180deg, rgba(16, 54, 102, .92), rgba(8, 28, 60, .92)); /* round-15b: 뒤 배경 밝기 차이를 가려 4노드 명암 통일 */
   -webkit-backdrop-filter: blur(7px) saturate(140%);
   backdrop-filter: blur(7px) saturate(140%);
   box-shadow:
@@ -111,6 +112,7 @@ html, body.co-page { background: #FFFFFF; }
   color: #B6DDF8; white-space: nowrap;
 }
 .co-link {
+  position: relative; z-index: 2;
   flex: 0 0 26px; display: flex; align-items: center; justify-content: center;
   color: #7DE3FF; filter: drop-shadow(0 0 6px rgba(56, 189, 248, .95));
 }
